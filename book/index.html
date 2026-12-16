@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f5ec">
+<title>睡美人和第六十四条宪章</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#f8f5ec;--paper:#fffdf7;--ink:#292720;--quiet:#81796c;--line:#c7b88969;--gold:#996735;--accent:#925337;--shade:#3c2b1610;--fs:20px;--lead:1.87;--pad:clamp(22px,6.2vw,64px);--top:env(safe-area-inset-top,0px);--bt:env(safe-area-inset-bottom,0px);--song:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--font:var(--song);--w:748px}
+:root[data-theme=white]{--bg:#fff;--paper:#fff;--ink:#272829;--quiet:#74767a;--line:#1112;--shade:#14100e08}
+:root[data-theme=green]{--bg:#e4efe6;--paper:#f3faf5;--ink:#21372b;--quiet:#506b5c;--gold:#5d7559;--accent:#305e45;--line:#36533b32;--shade:#204a2c0d}
+:root[data-theme=dark]{color-scheme:dark;--bg:#171d25;--paper:#202934;--ink:#c1c4c8;--quiet:#909aa8;--gold:#d6b584;--accent:#e6c27f;--line:#a9b7c433;--shade:#c0d7ff0c}
+:root[data-theme=dark] :is(figure,.binding){filter:brightness(.82)}
+html,body{margin:0;height:100%;color:var(--ink);background:var(--bg);font:15px var(--sans);-webkit-text-size-adjust:100%;overscroll-behavior:none}
+button,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;accent-color:var(--accent)}
+button{display:inline-flex;align-items:center;justify-content:center;background:none;border:none;padding:0;min-width:44px;min-height:44px;gap:7px}
+button:active{opacity:.58}button:disabled{opacity:.35;cursor:default}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+.symbols{display:none}
+#view{position:fixed;inset:0;margin:auto;overflow:auto;overflow-x:hidden;scrollbar-width:none;max-width:var(--w);overscroll-behavior:contain;scroll-padding-top:46px;overflow-anchor:none}
+#view::-webkit-scrollbar{display:none}
+#book{font:var(--fs)/var(--lead) var(--font);line-break:strict;overflow-wrap:anywhere;letter-spacing:.028em}
+#cover{height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3.3vh,32px);padding:calc(var(--top) + 55px) 0 calc(var(--bt) + 24px);background:radial-gradient(ellipse 54% 50% at 50% 45%,var(--shade),transparent);break-after:column;break-inside:avoid}
+#cover h1{margin:0;width:min(84%,calc((100svh - var(--top) - var(--bt) - 175px)*.66666),460px);line-height:0;font-size:0}
+.binding{width:100%;position:relative;box-shadow:0 2px 3px #160e0040,0 11px 23px -7px #150f065c,0 26px 44px -16px #100b052e;border-radius:3px 6px 6px 3px;overflow:hidden}
+.binding img{width:100%;height:auto;display:block}
+.binding:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0007,transparent 1.2%,#ffffff24 2%,#0002 3%,transparent 5%);box-shadow:inset -1px 0 #ffffff33}
+#start{border-radius:30px;padding:0 26px;min-height:46px;background:#1b3048;color:#f6e4bf;font:500 15px var(--sans);letter-spacing:.12em;gap:15px;box-shadow:0 4px 15px #1b304815}
+#start svg{width:25px}
+section{margin-inline:var(--pad);display:flow-root}
+#c0{padding-top:calc(48px + var(--top))}
+#c0:before,#c9:after{content:'✦';text-align:center;display:block;color:var(--gold);font-size:19px;padding:16px 0 22px}
+#c9:after{margin-bottom:110px;margin-top:32px}
+p{margin:0 0 .62em;text-indent:2em;text-align:justify;orphans:2;widows:2}
+h2{display:flex;align-items:center;justify-content:center;font:600 1.44em/1.5 var(--song);margin:2em auto 1.4em;gap:20px;break-after:avoid;color:var(--ink)}
+h2:before,h2:after{content:'';width:21%;max-width:90px;height:10px;background:linear-gradient(90deg,transparent,var(--gold)) left center/85% 1px no-repeat,linear-gradient(var(--gold),var(--gold)) right center/10% 100% no-repeat;clip-path:polygon(0 25%,85% 25%,85% 50%,90% 50%,95% 0,100% 50%,95% 100%,90% 50%,85% 50%,85% 75%,0 75%)}
+h2:after{transform:scaleX(-1)}
+blockquote{margin:1.3em 0;padding:.8em 1.1em;border-left:2px solid var(--gold);background:var(--shade);font:500 .97em/1.9 var(--song);text-align:justify;break-inside:avoid}
+figure{margin:1.22em 0 1.32em;position:relative;aspect-ratio:16/9;background:var(--shade);border-radius:4px;overflow:hidden;break-inside:avoid;line-height:0;isolation:isolate}
+figure :is(img,video){width:100%;height:100%;object-fit:contain}
+#s008{aspect-ratio:7/4}
+figure button,#light button{position:absolute;bottom:0;color:white;z-index:1}
+figure button svg{width:30px;height:30px;background:#080f184f;border-radius:100%;padding:7px;stroke-width:1.8}
+figure .expand{right:0}figure .motion{left:0}figure{cursor:zoom-in}
+#running,#dock,#rail{position:fixed;inset-inline:0;margin:auto;max-width:var(--w);z-index:2}
+#running{top:0;display:flex;align-items:center;justify-content:space-between;gap:8px;height:calc(46px + var(--top));padding:var(--top) max(12px,calc(var(--pad) - 12px)) 0;background:var(--bg);font:12px var(--sans);color:var(--quiet);transition:transform .24s}
+#running button{font-size:13px}#running svg{width:19px;height:19px}
+#place{font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:.04em}
+#mark[aria-pressed=true] svg{color:var(--accent);fill:currentColor}
+#dock{bottom:0;display:flex;justify-content:space-evenly;padding:6px 0 calc(var(--bt) + 7px);background:var(--paper);border-top:1px solid var(--line);transition:transform .25s;box-shadow:0 -6px 16px #00000003}
+#dock button{flex:1;flex-direction:column;font:12px var(--sans);gap:3px;min-height:52px}
+#dock svg{width:21px;height:21px}
+#rail{bottom:0;height:2px;background:var(--line);pointer-events:none}
+#rail div{background:var(--gold);height:100%;transform-origin:left}
+.quiet #running:not(:focus-within){transform:translateY(-105%)}
+:is(.quiet,.front) #dock:not(:focus-within){transform:translateY(110%)}
+.front #rail,.front #place,.front #mark{visibility:hidden}
+.front #running{background:transparent}
+.front #themeTop{display:flex}
+#themeTop{display:none}
+.front #mark{display:none}
+.paging #view{height:calc(100dvh - var(--top) - var(--bt) - 120px);top:calc(var(--top) + 46px);bottom:auto;overflow:hidden;touch-action:pinch-zoom}
+.paging #book{height:100%;column-width:var(--page);column-count:1;column-gap:0;column-fill:auto}
+.paging #cover{height:100%;padding:0}.paging #cover h1{width:min(84%,calc((100svh - var(--top) - var(--bt) - 210px)*.66666),460px)}
+.paging section{display:block;margin:0;break-before:column}
+.paging section>*{margin-inline:var(--pad)}
+.paging #c0{padding-top:0}
+.paging h2{margin-top:.3em;margin-bottom:1em}
+.paging figure{max-height:calc(100dvh - var(--top) - var(--bt) - 165px);margin-inline:auto;width:min(calc(100% - var(--pad)*2),calc((100dvh - var(--top) - var(--bt) - 165px)*1.77))}
+.paging #c9:after{display:none}
+.paging blockquote{break-inside:auto}
+.paging #dock{bottom:0}
+.paging.quiet #running{transform:none;pointer-events:none}
+.paging.quiet #running button{visibility:hidden}
+.paging.quiet #place{margin:auto}
+#pages{position:fixed;bottom:calc(25px + var(--bt));text-align:center;font-size:12px;font-variant-numeric:tabular-nums;letter-spacing:.07em;color:var(--quiet);width:100%;pointer-events:none}
+body:not(.paging) #pages,.front #pages{display:none}
+dialog{color:var(--ink);background:var(--paper);border:0;width:min(100%,610px);max-width:100%;max-height:min(78dvh,780px);margin:auto auto 0;border-radius:22px 22px 0 0;padding:14px 24px calc(22px + var(--bt));overscroll-behavior:contain;box-shadow:0 -5px 40px #0001}
+dialog::backdrop{background:#0f182c55}
+dialog header{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-14px;background:var(--paper);z-index:2;padding:4px 0}
+dialog h3{font-size:17px;margin:0;font-weight:600}
+#close{margin-right:-10px}
+#entries button{display:flex;width:100%;border-bottom:1px solid var(--line);min-height:49px;text-align:left;justify-content:space-between;gap:10px}
+#entries button[aria-current=true]{color:var(--accent);font-weight:600}
+#entries button[aria-current=true]:after{content:'正在读';font-size:12px;white-space:nowrap;font-weight:400}
+#entries span,.hint{font-size:13px;color:var(--quiet)}
+#entries span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:65%}
+#tabs{display:flex;gap:22px}#tabs button{font-size:17px;font-weight:600;color:var(--quiet)}#tabs [aria-pressed=true]{color:var(--accent);box-shadow:inset 0 -2px}
+#config>div,#move>div{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:14px 0}
+#config label{font-size:14px;margin-right:6px;color:var(--quiet)}
+#config button,#move button{font-size:14px;flex:1;background:var(--shade);border-radius:9px;min-height:41px}
+#config [aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--accent)}
+#config #palette button{box-shadow:inset 0 0 0 1px #7a79774d;background:var(--sw);color:#282c30}
+#config #palette [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--gold)}
+#config #palette button:last-child{color:#eee}
+#count{min-width:54px;text-align:center}
+#move input{width:100%;margin:16px 0;height:26px}
+#light{width:100%;height:100%;max-height:none;background:#0a0d12;margin:0;padding:0;border-radius:0;color:white}
+#light[open]{display:flex;justify-content:center;align-items:center}
+#light img,#light video{max-width:100%;max-height:100%;object-fit:contain}
+#light button{right:12px;top:calc(8px + var(--top));bottom:auto}
+#light #again{left:12px;right:auto}
+#tip{position:fixed;z-index:3;bottom:calc(var(--bt) + 100px);left:50%;transform:translateX(-50%);background:#131922de;color:white;padding:10px 20px;border-radius:24px;font-size:14px;pointer-events:none;white-space:nowrap}
+@media(max-width:600px){figure{margin-inline:calc(12px - var(--pad));border-radius:3px}.paging figure{width:min(calc(100% - 24px),calc((100dvh - var(--top) - var(--bt) - 165px)*1.77))}dialog{padding-inline:19px}}
+@media(min-width:800px){.paging #view{height:calc(100dvh - var(--top) - var(--bt) - 138px)}.paging #cover h1{width:min(84%,calc((100svh - var(--top) - var(--bt) - 225px)*.66666),460px)}#dock{bottom:18px;width:420px;border:1px solid var(--line);border-radius:40px;box-shadow:0 5px 20px #12110a0b}.quiet #dock:not(:focus-within),.front #dock{transform:translateY(150%)}dialog{margin:auto auto 95px;border-radius:20px;max-height:calc(100dvh - 132px)}.paging #dock{bottom:18px}}
+@media(max-height:480px){#cover{flex-direction:row;gap:9vw;padding-top:calc(46px + var(--top));padding-bottom:calc(25px + var(--bt))}#cover h1,.paging #cover h1{width:calc((100svh - var(--top) - var(--bt) - 155px)*.66)}dialog{margin:auto auto 0;max-height:95dvh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<meta name="description" content="他们在女巫的城堡里度过了七年幸福快乐的时光。到了第八年春天，终于有人来营救他们了。">
+<meta property="og:title" content="睡美人和第六十四条宪章">
+<meta property="og:type" content="book">
+<meta property="og:image" content="https://play.socialai.buzz/book/art/cover.jpg">
+<meta property="og:url" content="https://play.socialai.buzz/book/">
+<meta property="og:description" content="王子和公主的婚礼上，来了一位六十英尺高的不速之客。">
+<link rel="icon" href="art/cover.jpg">
+<style>.front #dock{display:none}</style></head>
+<body class="front">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="toc" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5" stroke-width="1.9"/></symbol>
+<symbol id="bookmark" viewBox="0 0 24 24"><path d="M5 21V4q0-2 2-2h10q2 0 2 2v17l-7-4.8Z"/></symbol>
+<symbol id="night" viewBox="0 0 24 24"><path d="M21 14.2A9.2 9.2 0 0 1 9.8 3a9.3 9.3 0 1 0 11.2 11.2Z"/><path d="M17 3v6m-3-3h6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="slider" viewBox="0 0 24 24"><path d="M2 12h6m6 0h8M4 6h16M4 18h16"/><circle cx="11" cy="12" r="2.4"/></symbol>
+<symbol id="font" viewBox="0 0 24 24"><path d="M2 19 8 4h1l6 15M4.3 14h8.5M22 19v-6.5q0-4-5-2M22 14q-6 0-6 3t6 1"/></symbol>
+<symbol id="closeIcon" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8Z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+<symbol id="replay" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1 6M4 5v6h6"/></symbol>
+</defs></svg>
+<main id="view" aria-label="阅读区" tabindex="-1">
+<article id="book">
+<div id="cover"><h1><button class="binding" aria-label="睡美人和第六十四条宪章"><img alt="睡美人和第六十四条宪章" src="art/cover.jpg" width="1000" height="1500"></button></h1>
+<button id="start">开始阅读<svg viewBox="0 0 26 20"><path d="M1 10h24l-7-6" /></svg></button></div>
+<section id="c0"><p>从前，有一位王子和一位公主，被邪恶的女巫囚禁在一座古老的城堡里。</p>
+<p>他们在那里度过了七年幸福快乐的时光。</p>
+<p>到了第八年春天，终于有人来营救他们了。</p>
+<p>那天是他们的婚礼。</p></section><section id="c1"><h2>一</h2>
+<p>女巫有个爱好，喜欢收藏世上美好的东西。她有一间很大的收藏室，里头放着五月溪流里的花，一场梦见了夏天的雪，七个婴儿的第一声笑，还有你来到世上时的第一声啼哭，我的朋友。</p>
+<p>我们住在她收藏的一个黄昏里。</p>
+<figure id="s002"><video muted playsinline webkit-playsinline preload="none" data-poster="art/002.jpg" src="art/002.mp4" aria-label="女巫低头看着玻璃球里的城堡和落日" disablepictureinpicture></video><button class="motion" aria-label="播放动画"><svg><use href="#play"/></svg></button><button class="expand" aria-label="放大插图"><svg><use href="#expand"/></svg></button></figure>
+<p>那是个非常漂亮的黄昏，太阳沉进一条条细长的云里，天空泛着熟透了的桃子那样的红。远处，牧羊人赶着羊群回家，一只燕子正要飞过教堂的尖顶。</p>
+<p>整整七年，它都差那么一点儿。</p>
+<p>公主是女巫从春天的草地上偷来的。王子是在河里钓上来的。他恰巧划船经过，看见水面上浮着一块草莓蛋糕，实在没忍住。</p>
+<figure id="s004"><video muted playsinline webkit-playsinline preload="none" data-poster="art/004.jpg" src="art/004.mp4" aria-label="王子从小船上探出身子，去够水面上的草莓蛋糕" disablepictureinpicture></video><button class="motion" aria-label="播放动画"><svg><use href="#play"/></svg></button><button class="expand" aria-label="放大插图"><svg><use href="#expand"/></svg></button></figure>
+<p>至于我，我是一只住在床底下的小怪物。我长着雪白的绒毛，两只垂到地上的耳朵，模样很像一只兔子。</p>
+<p>公主搬进来的头一晚，我照例在床底下发出可怕的呻吟。她点亮蜡烛，趴下来问我怎么了。</p>
+<p>我说，美丽的公主，请你把这支蜡烛留给我。</p>
+<p>从那以后，她每天睡前都替我点一盏小灯。王子来了以后，花了三个星期，给我做了一盏更加漂亮的灯。只需拧动灯座上的小小发条，灯罩就会缓缓转起来，在床板底下映出一整片璀璨的夜空。</p>
+<p>王子想在下雨天睡个懒觉。可那个黄昏，七年里连一滴雨也没下过。</p>
+<p>有一回，我在他床底下听见了雨声。细细密密的，像是落在阁楼的铁皮屋顶上。我探出头来。王子穿着睡衣，蹲在床边，慢慢地把一盘干豌豆从左边摇到右边，又从右边摇到左边。</p>
+<p>“您怎么还不睡呀？”</p>
+<p>“我一睡，雨就停了。”</p>
+<p>我接过盘子。等我也困了，就去请了公主来。后来我们三个常常挤在床底下看星星，轮流下雨。</p>
+<figure id="s008"><video muted playsinline webkit-playsinline preload="none" data-poster="art/008.jpg" src="art/008.mp4" aria-label="三个人躲在床底下，星光照着一盘豌豆" disablepictureinpicture></video><button class="motion" aria-label="播放动画"><svg><use href="#play"/></svg></button><button class="expand" aria-label="放大插图"><svg><use href="#expand"/></svg></button></figure>
+<p>有一天轮到我。我下了好久好久，伸脚去踢王子，没踢着。</p>
+<p>他们两个已经挨到一起去了。我只好搬到另一张床底下去住。</p></section><section id="c2"><h2>二</h2>
+<p>王子和公主的家乡，风俗很不一样。</p>
+<p>公主说，她的父亲出门时，前头有十二个骑士开路，后面跟着一百名侍从。王子说，他的父亲出门时，只消买一张头等车票。</p>
+<p>“什么是车票？”</p>
+<p>“一张小小的纸，凭着它，你可以坐进一间铺着天鹅绒的小屋子。等你喝完三杯红茶，那间屋子就把你送到另一个国家去了。”</p>
+<p>公主听得十分神往。“你们那儿的魔法真好。”</p>
+<p>王子很谦虚，“有时候也会晚点。”</p>
+<p>公主教王子骑马、跳舞，教他怎样凭盾牌上的纹章，认出一位陌生骑士的祖先。王子教公主看怀表。</p>
+<p>“夏天的一个钟头，也跟冬天的一样长？”</p>
+<p>“当然啦。”</p>
+<p>公主把表翻过来，贴在耳朵上听了一会儿。王子告诉她，曼彻斯特有一家工厂，早晨的钟一响，工人晚到三分钟，就要扣掉一刻钟的工钱。</p>
+<p>“那他能在门口再玩十二分钟吗？”公主仰起头，望着王子痴迷的眼睛。</p>
+<p>到了他们相爱的第三年，公主早就会看表了。只是每逢他们约好散步，她总要迟到一刻钟。</p>
+<p>有一次，我发现她早早就梳洗好了，躲在窗帘背后往楼下瞧。</p>
+<p>“您为什么还不下去呢？”</p>
+<p>“你瞧他。”公主把我也拉了进去。</p>
+<figure id="s013"><video muted playsinline webkit-playsinline preload="none" data-poster="art/013.jpg" src="art/013.mp4" aria-label="公主和小怪物藏在窗帘后面往下看" disablepictureinpicture></video><button class="motion" aria-label="播放动画"><svg><use href="#play"/></svg></button><button class="expand" aria-label="放大插图"><svg><use href="#expand"/></svg></button></figure>
+<p>王子绕着喷泉走，走不了几步，就掏出怀表看一眼。远处有人来了，他立刻站直身体，慌慌张张地理好头发。一看是园丁，又垂头丧气地坐了下去。</p>
+<p>公主把下巴搁在窗台上。“我从前一直不知道，世上会有人这么盼着见我。”</p>
+<p>第二天，我特意陪王子去等她。他又掏出怀表。我站在喷泉那头石狮子的脑袋上，探过身去看。</p>
+<p>表盖里映着楼上的一扇窗，半张公主的脸。</p>
+<figure id="s016"><video muted playsinline webkit-playsinline preload="none" data-poster="art/016.jpg" src="art/016.mp4" aria-label="金色的表盖里，映着窗前的公主" disablepictureinpicture></video><button class="motion" aria-label="播放动画"><svg><use href="#play"/></svg></button><button class="expand" aria-label="放大插图"><svg><use href="#expand"/></svg></button></figure>
+<p>“您怎么不抬头呢？”</p>
+<p>“嘘，”王子说，“一抬头她就躲起来啦。”</p></section><section id="c3"><h2>三</h2>
+<p>他们的婚礼在城堡西边的小教堂举行。</p>
+<p>宾客有五月的花仙子，七只知更鸟，两位被施了魔法的伯爵，一头会拉小提琴的棕熊，还有一位老国王梦里的母亲。她偷偷从收藏室里溜出来喝喜酒。</p>
+<p>我请她坐到头一排去。她一坐下，就把我抱到了膝盖上。</p>
+<p>我只好告诉她，我同时担任伴郎和伴娘。为此，公主替我缝了一件深蓝色的天鹅绒小礼服，又在我的左耳上系了一朵白玫瑰。</p>
+<p>婚礼进行得非常顺利。直到神父问在场诸位，有谁知道这对年轻人不能结为夫妻的缘故。</p>
+<p>一台六十英尺高的蒸汽机甲，一脚踩塌了花园尽头的南瓜棚。</p>
+<p>棕熊怀里的四根琴弦一齐响了，发出一声短促的哀鸣。</p>
+<p>我们惊慌失措地跑出教堂。等身后没了动静，才敢回过头去，仰起脸看它。</p>
+<p>那家伙在教堂前单膝跪下，另一只膝盖恰好挡住了彩窗上的太阳。深蓝色的钢板，黄铜的关节，胸前一头戴王冠的金狮。金狮张开嘴，喷出一大团白汽。</p>
+<figure id="s022"><img loading="lazy" decoding="async" src="art/022.jpg" alt="胸前有一头金狮的七号跪在教堂前" width="1280" height="720"><button class="expand" aria-label="放大插图"><svg><use href="#expand"/></svg></button></figure>
+<p>一位戴高顶礼帽的绅士从狮子嘴里探出头来。</p>
+<p>“皇家工程师圣乔治爵士，携第七号远征机，奉命迎回王子殿下！”</p>
+<p>王子望着那台庞然大物，呼吸变得有些急促起来。</p>
+<p>公主却很有礼貌地提起裙摆，向远道而来的客人行了一个屈膝礼。</p>
+<p>“欢迎您，圣乔治爵士。”她回过头来吩咐我，“亲爱的，快去给爵士的马准备些燕麦。”</p>
+<p>驾驶舱里传来一个怯生生的声音。</p>
+<p>“它吃煤，殿下。”</p>
+<p>一个满脸煤灰的小姑娘从爵士身后露出脑袋来。</p></section><section id="c4"><h2>四</h2>
+<p>爵士顺着铁梯爬下来，问他们最后一次见到太阳落山是哪一年。</p>
+<p>公主说，一二一五年。</p>
+<p>那年六月，她随父亲渡海去拜访英格兰的约翰国王。她记得兰尼米德河边开满了雏菊，还记得有一位男爵，国王都说了三遍“我答应”，他还伸着一只手。</p>
+<p>“陛下，您的印呢？”</p>
+<p>直到国王盖上了印，他才开心地笑起来。</p>
+<p>王子说，一八五一年。</p>
+<p>他去伦敦看万国博览会。维多利亚女王刚刚为它揭了幕，那座用铸铁和玻璃搭起来的水晶宫里，有一件展品尤其令他骄傲，就是门口的那位钢铁骑士。</p>
+<p>爵士告诉我们，王子失踪的那一刻，皇宫深处的一座老钟也停了。它明明只有两根针，一到黄昏，却投下七道影子。科学家们用新式照相机把这桩怪事拍了下来。照片上，钟面竟有七根针，各指着一个不同的年月。底下还有一行女巫的字。</p>
+<p>“七扇门，只开一回。送谁去，就接谁回。你们找得着我偷去的黄昏，解得开我的魔法吗？”</p>
+<p>“女王陛下派了七位科学家，各驾一台王国里最强大的蒸汽机甲。等我们都准备好了，钟表匠才给老钟上紧发条。七扇门一齐打开，我们就分头到那七个年月里去找。”爵士说，“我走的是第七扇门。”</p>
+<p>我们回到教堂里。爵士算了算这两个人相隔的年月，摘下了礼帽。</p>
+<p>“那女巫准是伊甸园里的那条蛇，”他轻声说，“她把你们哄进了乐园，倒把赶你们出去的差事留给了我。”</p>
+<p>爵士继续说道，只要让那轮停滞的太阳继续落下去，女巫的魔法就会解除。一切被她偷来的事物，都将回到原来的地方，原来的时刻。</p>
+<p>“可以把这个地方留下来吗？”王子恳求地望着爵士。</p>
+<p>爵士叹了口气。“殿下，女巫把大家都关在同一个黄昏里。要是把这个黄昏留下，大家也都得留下。”</p>
+<p>他推开了教堂的门。门外站着许多人。</p>
+<p>站在最前面的是园丁。他剃掉了那把白胡子，穿着一身水手服。</p>
+<p>“上岸那天我就穿的这个，殿下。我太太来信说，我们得了个女儿。”</p>
+<p>女巫把他从维多利亚港偷走的时候，没看完的信还摊在一只木箱上。</p>
+<p>“她叫什么名字呀？”我问。</p>
+<p>“唉，”园丁说，“我太太写信，顶要紧的事总搁在末尾。”</p>
+<p>还有一位年轻的母亲，手里攥着给孩子买的糖果。还有一条小狗。自打它被女巫带到城堡里，每天都守在大门口，等它的小主人放学回来。</p>
+<p>公主蹲下来，摸了摸小狗的脑袋。“你也把东西收拾好了？”</p>
+<figure id="s036"><img loading="lazy" decoding="async" src="art/036.jpg" alt="公主蹲下身，摸摸等主人放学的小狗" width="1280" height="720"><button class="expand" aria-label="放大插图"><svg><use href="#expand"/></svg></button></figure></section><section id="c5"><h2>五</h2>
+<p>那个告诉我们七号吃煤的小姑娘叫安妮，那年十二岁，是七号的司炉工。</p>
+<p>公主领她去厨房洗了脸，又切了一大块婚礼蛋糕给她。</p>
+<p>安妮吃得很快，吃完以后，把盘子上剩下的奶油也仔仔细细地刮干净了。</p>
+<figure id="s038"><video muted playsinline webkit-playsinline preload="none" data-poster="art/038.jpg" src="art/038.mp4" aria-label="公主坐在安妮身旁，看她吃婚礼蛋糕" disablepictureinpicture></video><button class="motion" aria-label="播放动画"><svg><use href="#play"/></svg></button><button class="expand" aria-label="放大插图"><svg><use href="#expand"/></svg></button></figure>
+<p>“你每天都要在那匹铁皮马的肚子里干活吗？”</p>
+<p>“是的，殿下。”</p>
+<p>“你的领主是谁？”</p>
+<p>“我没有领主。”</p>
+<p>“那么，你是自由人？”</p>
+<p>安妮认真想了想。</p>
+<p>“礼拜天下午是的，殿下。”</p>
+<p>公主听了这句话，很久没有出声。安妮打了个呵欠，赶紧拿手捂住嘴。</p>
+<p>“从伦敦出发到现在，先生们换过两班啦。还没人来换我。”</p>
+<p>“去睡一会儿吧，安妮。”</p>
+<p>“那，能不能等我自己醒？”</p>
+<p>公主刚要说“我答应”，忽然把头纱一提，跑去找神父借羊皮纸。</p>
+<p>“我在兰尼米德见过一位男爵，”她一面蘸墨水一面告诉王子，“你一定得认识认识他。”</p>
+<p>王子倒真在学校里读过那份《大宪章》。他说后人把它分成了六十三条。</p>
+<p>“那么，我们来写第六十四条吧。”</p>
+<p>公主写好了，蹲下来，照着羊皮纸念给安妮听。</p>
+<blockquote>凡在这座城堡里睡着的人，无论其出身、财产与地位，在他自己醒来以前，任何人不得将他唤醒。</blockquote>
+<p>安妮在旁边补充了一句。</p>
+<p>“要是房子着火了呢？”</p>
+<p>公主便又添了几个字。</p>
+<blockquote>房子着火时除外。</blockquote>
+<p>公主把纹章戒指按进温热的红蜡里。</p>
+<p>王子签上了名字。</p>
+<p>安妮在羊皮纸上，用力按下一个小小的、漆黑的拇指印。</p>
+<p>她在教堂的长椅上坐下来，才脱了一只靴子就睡着了。幸好公主替她脱掉了另外一只，又解下外头那层婚纱，给她盖好。</p>
+<p>我也去拿了我的小灯。长椅底下有点儿黑。</p>
+<figure id="s050"><img loading="lazy" decoding="async" src="art/050.jpg" alt="安妮在长椅上睡着了，小怪物在长椅旁点亮一盏灯" width="1280" height="720"><button class="expand" aria-label="放大插图"><svg><use href="#expand"/></svg></button></figure>
+<p>爵士跑进教堂，帽檐下全是汗。“怎么偏在这时候睡了呢？我才告诉大伙儿，再过十分钟，太阳就下山了。”</p>
+<p>他弯下腰，正要拍拍熟睡的安妮。公主清了清嗓子，把那张羊皮纸举到他面前。</p>
+<p>“殿下，恕我直言。您这条法律，议会通过了吗？”</p>
+<p>公主十分吃惊。“我都盖了印啦。你们的议会还不肯让她睡吗？”</p>
+<p>爵士低头读了两遍。“那么，劳驾，殿下，您能不能出来帮我一把？七号稍一动弹，教堂的钟就要响。”</p>
+<p>王子把怀表搁在长椅边，挽起袖子，跟爵士一道出去了。</p></section><section id="c6"><h2>六</h2>
+<p>过了十分钟，园丁推开门。</p>
+<p>“殿下，这小姑娘一醒，劳您告诉我们一声。”</p>
+<p>“大家伙儿都肯等吗？”</p>
+<p>“我就不大肯。”园丁说。</p>
+<p>“好，她一醒我就告诉你。”</p>
+<p>园丁道了谢，关上了门。</p>
+<p>我趴在长椅底下，陪公主一起等。</p>
+<p>过了一会儿，门又开了。</p>
+<p>“殿下，”园丁把脑袋探了进来，“刚才我忘了，今儿是您结婚。”</p>
+<p>公主笑了一下。</p>
+<p>“那您倒是去呀。我来替您看着。”</p>
+<p>于是，王子和公主重新举行了婚礼。这一次，当神父问还有谁反对的时候，七号安安静静地跪在玫瑰花园里。它已经熄了火，黄铜的指缝间落满了白色的蝴蝶。有一只的翅膀尖上沾了点儿煤灰。</p>
+<p>神父问王子愿不愿意。</p>
+<p>“我愿意。”</p>
+<p>公主抢先答了。我趴在长椅底下，听见王子轻轻笑了一声。</p>
+<p>“我也愿意。”</p>
+<p>婚礼结束以后，公主邀请王子跳舞。棕熊抱着小提琴，退到花园那头，试着拉了两下。园丁站在长椅边，朝它点了点头。</p>
+<p>我从园丁的两只脚中间望出去，正好看见王子和公主在钢铁骑士脚下跳舞。头一圈，王子踩掉了公主的一只鞋。第二圈，公主自己踢掉了另一只。再转到门口时，我看见了四只光脚丫。</p>
+<figure id="s059"><video muted playsinline webkit-playsinline preload="none" data-poster="art/059.jpg" src="art/059.mp4" aria-label="从园丁的两只脚中间望出去，王子和公主在七号脚下跳舞" disablepictureinpicture></video><button class="motion" aria-label="播放动画"><svg><use href="#play"/></svg></button><button class="expand" aria-label="放大插图"><svg><use href="#expand"/></svg></button></figure>
+<p>一只小手从长椅上垂下来，拉了拉我的耳朵。“我醒过一次了，”安妮悄悄问我，“还能再睡吗？”</p>
+<p>后来，王子把我揣在怀里，和公主一道爬上了七号的肩膀。这时我才看见，七号有一只手伸进了钟楼，轻轻捏着大钟的舌头。</p>
+<figure id="s063"><video muted playsinline webkit-playsinline preload="none" data-poster="art/063.jpg" src="art/063.mp4" aria-label="黄铜手指轻轻捏住钟舌" disablepictureinpicture></video><button class="motion" aria-label="播放动画"><svg><use href="#play"/></svg></button><button class="expand" aria-label="放大插图"><svg><use href="#expand"/></svg></button></figure>
+<p>王子伸手去摸胸前的口袋，摸到了我的耳朵。</p>
+<p>“我的表呢？”</p>
+<p>“落在教堂里啦。”我说，“要去拿吗？”</p>
+<p>“不用了。”王子转向公主，“我本来想等结婚以后，带你去伦敦。水晶宫里有几棵大榆树。盖宫殿的人舍不得砍，特意给它们盖了一间拱顶大厅。”</p>
+<p>公主歪了歪头。</p>
+<p>“将来它们长得很高很高呢？”</p>
+<p>“那就再把屋顶抬高些。”</p>
+<p>“真好呀。”</p>
+<p>公主把头靠在他的肩膀上。</p>
+<p>“我还挺喜欢你们那个时代的。”</p>
+<p>“我也想去你那一年。”王子说。</p>
+<p>“去看什么呢？”</p>
+<p>“你摘雏菊的那块地方。”</p>
+<p>“到时候我去接你。”公主说。</p>
+<p>铁梯上传来一阵靴子响。安妮来找我们了。</p>
+<p>“先生烧上火了。”她说，“他不肯让我帮忙。”</p>
+<p>她把怀表交还给王子。我从铁梯旁探头往下看，炉门前蹲着一位戴高顶礼帽的绅士，满脸煤灰。</p>
+<p>王子忽然指了指远处。从那么高的地方望下去，大门口那条小狗只剩下一个白点。</p>
+<p>“它还在等呢。”王子说。</p>
+<p>白点旁边有个更小的白点，摇来摇去。</p>
+<p>“爵士，”公主说，“该放学啦。咱们送它回家吧。”</p></section><section id="c7"><h2>七</h2>
+<p>等我们都下了地，爵士便驾驶七号朝西走去。</p>
+<p>一只巨大的钢铁手掌伸向天空，握住了落日垂下来的一缕阳光。手指一合，阳光就断了。第二回也断了。</p>
+<p>“爵士，把七号的手放低些！”安妮挽起了袖子。</p>
+<p>七号用另一只手把她托到半空中。她捏起那两根断头，拇指和食指轻轻一搓，一根金线便从太阳直牵到七号手上。</p>
+<figure id="s072"><video muted playsinline webkit-playsinline preload="none" data-poster="art/072.jpg" src="art/072.mp4" aria-label="安妮的指尖亮起一道细细的金光" disablepictureinpicture></video><button class="motion" aria-label="播放动画"><svg><use href="#play"/></svg></button><button class="expand" aria-label="放大插图"><svg><use href="#expand"/></svg></button></figure>
+<p>她回到草地上，公主替她拂去袖口的煤灰。安妮也从袖子上拈下一小截金线，顺手缭进了公主的头纱里。</p>
+<p>“耳朵！”她冲我喊了一声。</p>
+<p>我赶紧拿爪子捂住耳朵。蒸汽从七号的肩头喷涌而出，黄铜齿轮一个接一个转了起来，胸前那头金狮的双眼里透出火光。</p>
+<p>七年来第一次，太阳开始向下沉落。</p>
+<p>花园里的玫瑰纷纷合拢花瓣，远处的羊群继续赶路。那只燕子轻轻扇了一下翅膀，尾巴尖擦过了十字架。</p>
+<p>人们欢呼着拥抱彼此。公主和王子站在花园里，手牵着手。他们起初还有很多话要说，后来，天色越来越暗，他们就不说话了。</p>
+<p>太阳只剩下小小一角的时候，公主忽然想起一件很重要的事。</p>
+<p>“以后谁给它点灯呢？”</p>
+<p>她说的是我。</p>
+<p>王子蹲下来，把那盏能够转动星辰的小灯挂在我脖子上。“这样就好啦。”</p>
+<p>王子摸摸我的脑袋，公主也蹲下来亲了亲我的额头。她的头纱拂过我的耳朵。那一小截金线还亮着。</p>
+<figure id="s079"><video muted playsinline webkit-playsinline preload="none" data-poster="art/079.jpg" src="art/079.mp4" aria-label="王子和公主蹲下来，同提灯的小怪物道别" disablepictureinpicture></video><button class="motion" aria-label="播放动画"><svg><use href="#play"/></svg></button><button class="expand" aria-label="放大插图"><svg><use href="#expand"/></svg></button></figure>
+<p>太阳落下去了。他们回到了各自的时代，相隔六百三十六年。</p></section><section id="c8"><h2>八</h2>
+<p>世界上所有床底下的黑暗都是相通的。那是我们这些小怪物的国土。那里有许多狭窄的街道，两边长满蒲公英和淡蓝色的蘑菇。偶尔会有一只走失的袜子，拦住你问路。</p>
+<p>从公主的床底下出发，沿着一段白石阶往上走，就能抵达王子的床底下。一共六百三十六级。</p>
+<p>“您有没有话，要我捎给他？”</p>
+<p>公主一下子从床上坐了起来。</p>
+<p>我动身时，她趴在地毯上送我。头一回，我走到第十一级，回头一看，我的小灯已经照不到她的手了。我跑了回去。公主什么也没问，替我把灯拧亮了一点儿。</p>
+<figure id="s084"><img loading="lazy" decoding="async" src="art/084.jpg" alt="白石阶上，公主俯下身替小怪物拧亮灯" width="1280" height="720"><button class="expand" aria-label="放大插图"><svg><use href="#expand"/></svg></button></figure>
+<p>王子看见我的时候，跪倒在地毯上，把我紧紧抱在怀里。“她还好吗？她有没有……”</p>
+<p>“她叫我一个字也别说错。”我清了清嗓子，“我到啦。父亲还弯着腰，等我把那朵雏菊插到他帽子上呢。”</p>
+<p>王子抱着我，哭得像个小孩子。</p>
+<p>我拉着他的手，想领他下去。走到第一级台阶，我手里就空了。回头一看，王子的手正紧紧按在地毯上。他把地毯卷起来，底下是地板。</p>
+<p>头一个夏天，公主还没跟父亲渡海回国。她在兰尼米德的草地上种了一棵小榆树，天天提着水桶去浇它。</p>
+<p>王子问清了地方，带着我去了泰晤士河畔。在公主说的那道河湾，长着一小片榆树林。王子在树底下坐了很久，回去以后，让我给公主捎一句话。</p>
+<p>“告诉她，可以不用天天浇水了。”</p>
+<figure id="s090"><img loading="lazy" decoding="async" src="art/090.jpg" alt="王子和小怪物坐在河畔的榆树下" width="1280" height="720"><button class="expand" aria-label="放大插图"><svg><use href="#expand"/></svg></button></figure>
+<p>往后的许多年里，我替他们传过不少口信。王子说，下雪了，水晶宫在雪地里像一只巨大的玻璃糖罐。</p>
+<p>安妮如今能上一整天的学了。她写信请王子去讲圣乔治爵士的故事。</p>
+<p>“请您讲两回。我有两个顶要好的朋友，都坐我旁边那个位子。一个上午在厂里干活，一个下午在厂里干活。”</p>
+<p>他说，信里足足有三处拼写错误。</p>
+<p>公主说，才三处啊，真了不起。</p>
+<p>有时候，口信带到了，我还得把说话的那个人学一遍。</p>
+<p>“他是这么笑的？”</p>
+<p>“嗯。”</p>
+<p>公主伸出一根手指，把我右边的嘴角往下按了按。</p>
+<p>“他左边先笑的。”</p>
+<p>许多年以后，有一回，公主听完了，问我，王子说话的声音还这么年轻吗？</p>
+<p>我想了想。糟糕。我每回学的都是结婚那天的王子。</p>
+<p>我用他如今的声音，从头说了一遍。</p></section><section id="c9"><h2>九</h2>
+<p>有一年冬天，王子托我送来一封信。那是旅馆里给客人预备的信纸，顶上印着一幢有三座尖塔的房子。公主才拆开信就叫了起来。“我家！”</p>
+<p>“亲爱的，”王子写道，“我总算找着你父亲的城堡啦。如今它是一家旅馆。我就住在二楼。明天早晨，肯不肯赏光，下来陪我吃顿早饭？”</p>
+<p>公主读了两遍，问我：“他住二楼哪一间？”</p>
+<p>“您的正楼下。”</p>
+<p>她笑了。这些年来，王子请她吃过许多顿饭，都是我替她去吃的。</p>
+<p>“我的小伴郎，你那件蓝礼服还穿得下吗？”</p>
+<p>公主弯下腰，打开了床脚下那只樟木箱子。婚纱还好好地叠在里面。头纱底下，睡着一只白蝴蝶，翅膀尖上沾了点儿煤灰。</p>
+<figure id="s102"><img loading="lazy" decoding="async" src="art/102.jpg" alt="一只白蝴蝶停在头纱里，翅尖上沾着煤灰" width="1280" height="720"><button class="expand" aria-label="放大插图"><svg><use href="#expand"/></svg></button></figure>
+<p>公主挑起安妮缭上去的那一小截金线。蝴蝶轻轻扇了一下翅膀，绕着她灰白的头发飞了一圈，又落了下来。</p>
+<p>她把金线放回去。蝴蝶的两扇翅膀正要合拢，便停在了半道上。</p>
+<p>我想起了教堂尖顶上那只迟迟飞不过去的燕子。</p>
+<p>太阳落山的时候，女巫的时间魔法还剩下那么一点儿，就藏在这一缕余晖里。一个人要是睡在它底下，那一觉可就能睡到永远。</p>
+<p>公主写好了回信，从头纱上抽出一点儿金线，把信口缝住，另一头仍旧留在头纱里。</p>
+<p>“亲爱的，这回送信，能不能不走床底下那条近路？”</p>
+<p>“您知道走上头那条路得花多少时候吗？”</p>
+<p>“知道。”公主替我拧亮了小灯，“这一回，我陪你走。”</p>
+<p>她凭记性抄了一份第六十四条宪章，盖上印，交给守门的姑娘。等她睡着了，我照她的吩咐，轻轻把头纱放下来，盖住她和那只白蝴蝶。</p>
+<figure id="s110"><img loading="lazy" decoding="async" src="art/110.jpg" alt="小怪物轻轻放下头纱，公主睡着了" width="1280" height="720"><button class="expand" aria-label="放大插图"><svg><use href="#expand"/></svg></button></figure>
+<p>我就坐在她床边，守着那封信。整整一年过去，我到床底下一瞧，通往王子信上那个“明天”的白石阶，只剩下六百三十五级了。</p>
+<p>后来，远近的人都听说了睡美人的故事。常有年轻的王子骑着白马赶来，说是要吻醒她。守门的姑娘就问：“着火了吗？”</p>
+<p>“没有呀。”</p>
+<p>“那可不行。”她展开羊皮纸，指给他们看末尾那几个字。后来她戴上了眼镜，得把羊皮纸拿远一些。再后来，替她拿着羊皮纸的小孙女，也会问那句话了。</p>
+<p>城堡改成旅馆以后，三楼那间屋子的钥匙，就交给了管客房的姑娘。</p>
+<p>六百三十六年后的那个冬天，有一位两鬓灰白的客人想上楼看看他太太小时候住过的房间。姑娘正要照例问他，他看见墙上镶在镜框里的那张羊皮纸，倒先把食指竖在嘴唇上，轻手轻脚地下楼去了。</p>
+<p>那天夜里，他在楼下写了你已经读过的那封信，我的朋友。信纸的顶上，印着一幢有三座尖塔的房子。</p>
+<p>天快亮的时候，床底下最后一级白石阶也不见了。我抱着公主的回信，走下旅馆的楼梯。</p>
+<p>那根金线原是一缕阳光，我走多远，它就照多远。它跟着我拐过两道弯，穿过长长的走廊，一直牵到楼下的餐桌旁。</p>
+<figure id="s124"><img loading="lazy" decoding="async" src="art/124.jpg" alt="小怪物抱着回信下楼，金线绕过了楼梯的拐角" width="1280" height="720"><button class="expand" aria-label="放大插图"><svg><use href="#expand"/></svg></button></figure>
+<p>王子刚刚坐定。他只等了一夜。</p>
+<p>我爬到他膝盖上，歇了好一会儿，才把信交给他。</p>
+<p>王子拆开信口。那根金线从他指间滑走，楼上那一点迟了六百三十六年的余晖，终于也落尽了。</p>
+<p>信上只有两个字。“我来。”</p>
+<p>我跑上楼去看了看。白蝴蝶的两扇翅膀已经合拢了。公主把头纱往身上拉了拉，翻过身，又睡着了。</p>
+<p>我下去告诉王子。他说：“那就等一等吧。我们有法律的。”</p>
+<p>又过了好一会儿，一只白蝴蝶从楼上飞了下来。我赶紧跑上去。公主早已自己醒了，梳好了头发，穿好了裙子，正躲在楼梯拐角处，偷偷往下瞧。</p>
+<p>“您怎么还不下去呢？”</p>
+<p>“你瞧他。”</p>
+<p>王子在餐桌旁来回踱步，每隔一小会儿就从胸前的口袋里掏出怀表看一眼。</p>
+<p>我实在忍不住了，冲楼下喊：“殿下，您抬头呀！”</p>
+<p>这回，他抬起了头。</p>
+<p>公主没有躲，他的目光吻醒了她。</p>
+<figure id="s136"><video muted playsinline webkit-playsinline preload="none" data-poster="art/136.jpg" src="art/136.mp4" aria-label="楼下的王子抬起头，公主站在洒满阳光的楼梯上" disablepictureinpicture></video><button class="motion" aria-label="播放动画"><svg><use href="#play"/></svg></button><button class="expand" aria-label="放大插图"><svg><use href="#expand"/></svg></button></figure></section>
+</article></main>
+<header id="running"><button data-open="index"><svg><use href="#toc"/></svg>目录</button><span id="place"></span><button id="themeTop" aria-label="切换日夜"><svg><use href="#night"/></svg></button><button id="mark" aria-label="添加书签"><svg><use href="#bookmark"/></svg></button></header>
+<div id="pages"></div>
+<nav id="dock" aria-label="阅读工具">
+<button data-open="index"><svg><use href="#toc"/></svg>目录</button>
+<button data-open="move"><svg><use href="#slider"/></svg>进度</button>
+<button id="theme"><svg><use href="#night"/></svg><span>夜间</span></button>
+<button data-open="config"><svg><use href="#font"/></svg>设置</button>
+</nav>
+<div id="rail"><div></div></div>
+<dialog id="sheet" aria-label="阅读选项">
+<header><h3></h3><div id="tabs"><button>目录</button><button>书签</button></div><button id="close" aria-label="关闭"><svg><use href="#closeIcon"/></svg></button></header>
+<div id="entries"></div>
+<div id="move"><div><strong id="chapter"></strong><span id="pct"></span></div>
+<input id="progress" type="range" aria-label="全书进度" min="0" max="1000">
+<div><button id="prev">上一章</button><button id="next">下一章</button></div></div>
+<div id="config">
+<div><label>字号</label><button id="minus" aria-label="减小字号">A −</button><output id="count"></output><button id="plus" aria-label="增大字号">A ＋</button></div>
+<div data-pref="font"><label>字体</label><button data-v="song" style="font-family:var(--song)">宋体</button><button data-v="sans">黑体</button></div>
+<div data-pref="lead"><label>行距</label><button data-v="1.6">紧凑</button><button data-v="1.87">标准</button><button data-v="2.18">宽松</button></div>
+<div data-pref="paper" id="palette"><label>背景</label><button data-v="white" style="--sw:#fff">白色</button><button data-v="warm" style="--sw:#f8f5ec">暖纸</button><button data-v="green" style="--sw:#e4efe6">青绿</button><button data-v="dark" style="--sw:#171d25">夜间</button></div>
+<div data-pref="mode"><label>翻页</label><button data-v="flow">上下滚动</button><button data-v="pages">左右翻页</button></div>
+<div data-pref="motion"><label>动画</label><button data-v="auto">自动播放</button><button data-v="tap">点按播放</button></div>
+<div class="hint" id="hint"></div>
+</div></dialog>
+<dialog id="light" aria-label="查看插图"><button id="exit" aria-label="关闭插图"><svg><use href="#closeIcon"/></svg></button><button id="again" aria-label="重新播放"><svg><use href="#replay"/></svg></button></dialog>
+<div id="tip" role="status" hidden></div>
+<script>
+(()=>{
+'use strict'
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),root=document.documentElement,body=document.body,v=$('#view'),sheet=$('#sheet'),light=$('#light'),bar=$('#running'),dock=$('#dock'),items=all('#cover,section>*'),vids=all('figure video'),key='sleeping64.illustrated.v1'
+const names=['封面','开篇',...Array.from('一二三四五六七八九',n=>'第'+n+'章')]
+const heads=all('#cover,#c0>p:first-child,h2').map(el=>items.indexOf(el))
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),pref={fs:20,lead:'1.87',font:'song',paper:'warm',mode:'flow',motion:matchMedia('(prefers-reduced-motion: reduce)').matches?'tap':'auto',day:'warm'}
+let saved={},marks=[],pos={i:0,t:0},map=[],chap=0,paged=false,max=1,step=1,ratio=0,delay,frame=0,tipTimer,tab=false,lastY=0
+try{saved=JSON.parse(localStorage.getItem(key))||{};Object.assign(pref,saved.pref);marks=saved.marks||[];pos=saved.pos||pos}catch{}
+if('scrollRestoration' in history)history.scrollRestoration='manual'
+function persist(){try{localStorage.setItem(key,JSON.stringify({pref,marks,pos}))}catch{}}
+function notice(msg){$('#tip').textContent=msg;$('#tip').hidden=false;clearTimeout(tipTimer);tipTimer=setTimeout(()=>$('#tip').hidden=true,1700)}
+function hide(on){body.classList.toggle('quiet',on);if(on&&(bar.contains(document.activeElement)||dock.contains(document.activeElement)))document.activeElement.blur()}
+function applyTheme(){
+ const night=pref.paper==='dark'
+ root.dataset.theme=pref.paper
+ for(let svg of all('#theme use,#themeTop use'))svg.setAttribute('href',night?'#sun':'#night')
+ $('#theme span').textContent=night?'日间':'夜间'
+ $('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue('--bg').trim()
+}
+function prefs(){
+ paged=pref.mode==='pages';body.classList.toggle('paging',paged)
+ root.style.setProperty('--page',v.clientWidth+'px')
+ root.style.setProperty('--font','var(--'+pref.font+')')
+ root.style.setProperty('--lead',pref.lead)
+ root.style.setProperty('--fs',pref.fs+'px')
+ applyTheme()
+ $('#count').textContent=pref.fs
+ $('#minus').disabled=pref.fs<=16;$('#plus').disabled=pref.fs>=30
+ for(let b of all('[data-v]'))b.setAttribute('aria-pressed',String(pref[b.parentElement.dataset.pref])===b.dataset.v)
+ $('#hint').textContent=paged?'左右轻扫或轻点两侧翻页，轻点中间显示工具栏。':'上下滑动阅读，轻点正文显示或隐藏工具栏。'
+}
+function measure(){
+ step=v.clientWidth
+ const rect=v.getBoundingClientRect(),dy=v.scrollTop-rect.top,dx=v.scrollLeft-rect.left
+ map=items.map(el=>{
+   const rs=el.getClientRects(),first=rs[0],last=rs[rs.length-1]
+   if(paged)return {start:Math.floor((first.left+dx+1)/step)*step,span:Math.round((last.left-first.left)/step)+1}
+   return {start:Math.max(0,first.top+dy-(el===items[1]?rect.height*.095:52)),span:first.height}
+ })
+ if(!paged)map[1].start=$('#cover').offsetHeight
+ max=paged?Math.max(step,Math.round(v.scrollWidth/step-1)*step):Math.max(1,v.scrollHeight-v.clientHeight)
+}
+function here(){return paged?v.scrollLeft:v.scrollTop}
+function locate(x){
+ let i=0
+ while(i+1<map.length&&map[i+1].start<=x+1)i++
+ if(paged){
+   if(x===0)return {i:0,t:0}
+   while(i>0&&map[i-1].start===map[i].start)i--
+   if(i>0&&map[i-1].start+(map[i-1].span-1)*step>=x)i--
+ }
+ const a=map[i]
+ return {i,t:clamp((x-a.start)/(paged?a.span*step:a.span),0,.99999),end:x>=max-1}
+}
+function offset(p){const a=map[p.i]||map[0];return p.end?max:a.start+(paged?Math.floor(p.t*a.span+.000001)*step:Math.round(p.t*a.span))}
+function section(i){let j=0;while(j+1<heads.length&&heads[j+1]<=i)j++;return j}
+function marked(){return marks.findIndex(m=>paged?Math.abs(offset(m)-here())<1:m.i===pos.i)}
+function update(){
+ const x=here()
+ ratio=clamp(x/max,0,1);pos=locate(x);chap=section(pos.i)
+ const front=paged?x===0:x<map[1].start*.72
+ body.classList.toggle('front',front)
+ if(front)hide(false)
+ dock.inert=front
+ $('#place').textContent=(chap===0?'开篇':names[chap])+'　·　'+Math.round(ratio*100)+'%'
+ $('#pages').textContent=(Math.round(x/step)+1)+' / '+(Math.round(max/step)+1)
+ $('#rail div').style.transform='scaleX('+ratio+')'
+ const has=marked()>=0
+ $('#mark').setAttribute('aria-pressed',has)
+ $('#mark').setAttribute('aria-label',has?'移除书签':'添加书签')
+ clearTimeout(delay);delay=setTimeout(persist,160)
+}
+function jump(x){
+ const dest=clamp(paged?Math.round(x/step)*step:x,0,max)
+ lastY=dest;v.scrollTo(paged?dest:0,paged?0:dest);update()
+}
+function restore(p){prefs();measure();jump(offset(p))}
+function go(n){if(sheet.open)sheet.close();jump(map[heads[clamp(n,0,10)]].start);hide(false)}
+function turn(d){
+ if(d>0&&body.classList.contains('front')){go(1);return}
+ if(here()>=max-1&&d>0){hide(false);return}
+ jump(here()+d*(paged?step:v.clientHeight-80));hide(here()>0)
+}
+function setPref(k,val){
+ const p=pos;pref[k]=val
+ if(k==='paper'&&val!=='dark')pref.day=val
+ restore(p);persist()
+}
+$('#theme').onclick=$('#themeTop').onclick=()=>setPref('paper',pref.paper==='dark'?pref.day:'dark')
+$('.binding').onclick=$('#start').onclick=()=>go(1)
+$('#minus').onclick=()=>setPref('fs',Math.max(16,pref.fs-1))
+$('#plus').onclick=()=>setPref('fs',Math.min(30,pref.fs+1))
+for(let b of all('[data-v]'))b.onclick=()=>setPref(b.parentElement.dataset.pref,b.dataset.v)
+$('#mark').onclick=()=>{
+ const j=marked()
+ if(j<0){marks.push({...pos});marks.sort((a,b)=>a.i-b.i);notice('已添加书签')}
+ else{marks.splice(j,1);notice('已移除书签')}
+ update();persist()
+}
+function list(showMarks){
+ tab=showMarks;const e=$('#entries');e.replaceChildren()
+ all('#tabs button').forEach((b,i)=>b.setAttribute('aria-pressed',i===Number(tab)))
+ for(const [i,value] of (tab?marks:names).entries()){
+  const b=document.createElement('button')
+  b.textContent=tab?names[section(value.i)]:value
+  if(tab){
+   const s=document.createElement('span'),el=items[value.i]
+   s.textContent=(el.textContent.trim()||el.querySelector('img')?.alt||el.querySelector('video')?.getAttribute('aria-label')||'插图').slice(0,26)
+   b.append(s)
+  }
+  b.setAttribute('aria-current',tab?marked()===i:chap===i)
+  b.onclick=()=>{sheet.close();if(tab){jump(offset(value));hide(false)}else go(i)}
+  e.append(b)
+ }
+ if(tab&&!marks.length)e.textContent='轻点正文右上方的书签，就能把这一页留在这里。'
+ sheet.scrollTop=0
+}
+all('#tabs button').forEach((b,i)=>b.onclick=()=>list(i===1))
+function meter(x){
+ $('#pct').textContent=Math.round(x*100)+'%'
+ $('#chapter').textContent=names[section(locate(paged?Math.round(x*max/step)*step:x*max).i)]
+}
+for(let button of all('[data-open]'))button.onclick=()=>{
+ const k=button.dataset.open
+ $('#tabs').hidden=$('#entries').hidden=k!=='index'
+ $('#config').hidden=k!=='config';$('#move').hidden=k!=='move'
+ $('#sheet h3').hidden=k==='index'
+ $('#sheet h3').textContent=k==='config'?'阅读设置':'阅读进度'
+ if(k==='index')list(false)
+ if(k==='move'){$('#progress').value=Math.round(ratio*1000);meter(ratio);$('#prev').disabled=chap===0;$('#next').disabled=chap===10}
+ sheet.showModal();sheet.scrollTop=0
+}
+$('#progress').oninput=e=>meter(+e.target.value/1000)
+$('#progress').onchange=e=>{sheet.close();jump(+e.target.value*max/1000);hide(false)}
+$('#prev').onclick=()=>go(chap-1);$('#next').onclick=()=>go(chap+1)
+$('#close').onclick=()=>sheet.close()
+sheet.onclick=e=>{if(e.target===sheet){const r=sheet.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right||e.clientY>r.bottom)sheet.close()}}
+function play(m){
+ poster(m);m.muted=true
+ if(m.ended)m.currentTime=0
+ m.play().catch(()=>{m.dataset.blocked='1'})
+}
+function poster(m){if(!m.poster)m.poster=m.dataset.poster}
+if('IntersectionObserver' in window){
+ const near=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){poster(e.target);near.unobserve(e.target)}},{root:v,rootMargin:'100% 100%'})
+ vids.forEach(m=>near.observe(m))
+}else vids.forEach(poster)
+function watch(m){
+ const btn=m.nextElementSibling
+ const sync=()=>{
+  btn.setAttribute('aria-label',m.ended?'重播动画':m.paused?'播放动画':'暂停动画')
+  btn.querySelector('use').setAttribute('href',m.ended?'#replay':m.paused?'#play':'#pause')
+ }
+ for(let ev of ['play','pause','ended'])m.addEventListener(ev,sync)
+ btn.onclick=()=>{if(m.paused){m.dataset.manual='play';play(m)}else{m.dataset.manual='pause';m.pause()}}
+}
+for(const m of vids)watch(m)
+function visibleMotion(){
+ if(!('IntersectionObserver' in window))return
+ const obs=new IntersectionObserver(entries=>{
+  for(const e of entries){
+   const m=e.target
+   m.inView=e.intersectionRatio>.48
+   if(!m.inView)m.pause()
+   else if(pref.motion==='auto'&&!m.ended&&!document.hidden&&!light.open&&!sheet.open&&m.dataset.manual!=='pause')play(m)
+  }
+ },{root:v,threshold:[0,.48,.5,.9]})
+ vids.forEach(m=>obs.observe(m))
+}
+function syncMotion(){
+ for(const m of vids){
+  if(document.hidden||sheet.open||light.open){if(!m.paused)m.dataset.resume='yes';m.pause()}
+  else if(m.inView&&!m.ended&&m.dataset.manual!=='pause'&&(pref.motion==='auto'||m.dataset.manual==='play'&&m.dataset.resume)){play(m);delete m.dataset.resume}
+ }
+}
+new MutationObserver(syncMotion).observe(sheet,{attributes:true,attributeFilter:['open']})
+function zoom(fig){
+ const src=fig.firstElementChild,m=src.cloneNode(false),movie=m.tagName==='VIDEO'
+ m.removeAttribute('loading');m.removeAttribute('width');m.removeAttribute('height');light.append(m)
+ $('#again').hidden=!movie
+ light.showModal();syncMotion()
+ if(movie){m.controls=true;play(m);$('#again').onclick=()=>{m.currentTime=0;play(m)}}
+}
+light.onclose=()=>{const m=light.lastElementChild;if(m.tagName==='VIDEO')m.pause();m.remove();syncMotion()}
+light.onclick=e=>{if(e.target===light||e.target.tagName==='IMG')light.close()}
+$('#exit').onclick=()=>light.close()
+let touch=null,swipe=0
+v.addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null},{passive:true})
+v.addEventListener('touchend',e=>{
+ if(!touch||!paged||visualViewport?.scale>1.05)return
+ const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY
+ if(Math.abs(dx)>38&&Math.abs(dx)>Math.abs(dy)){swipe=Date.now();turn(dx<0?1:-1)}
+ touch=null
+},{passive:true})
+v.addEventListener('click',e=>{
+ if(Date.now()-swipe<400||getSelection().toString())return
+ const fig=e.target.closest('figure')
+ if(fig){if(!e.target.closest('.motion'))zoom(fig);return}
+ if(e.target.closest('button')||body.classList.contains('front'))return
+ const x=(e.clientX-v.getBoundingClientRect().left)/v.clientWidth
+ if(paged&&(x<.28||x>.72))turn(x<.28?-1:1)
+ else hide(!body.classList.contains('quiet'))
+})
+v.addEventListener('scroll',()=>{
+ if(frame)return
+ frame=requestAnimationFrame(()=>{
+  frame=0
+  if(!paged&&!sheet.open&&!light.open&&Math.abs(here()-lastY)>9){hide(here()>lastY&&here()>map[1].start*.72);lastY=here()}
+  update()
+ })
+},{passive:true})
+document.addEventListener('keydown',e=>{
+ if(sheet.open||light.open||e.altKey||e.metaKey||e.ctrlKey||e.target.tagName==='BUTTON'&&e.key===' ')return
+ if(['ArrowLeft','ArrowRight','PageUp','PageDown',' '].includes(e.key)){
+  e.preventDefault();turn(['ArrowLeft','PageUp'].includes(e.key)||e.shiftKey?-1:1)
+ }
+ if(e.key==='Home'){e.preventDefault();go(0)}
+ if(e.key==='End'){e.preventDefault();jump(max)}
+ if(e.key==='Escape')hide(false)
+})
+let wheel=0
+v.addEventListener('wheel',e=>{if(!paged||e.ctrlKey)return;let d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(Math.abs(d)>12&&Date.now()-wheel>450){turn(Math.sign(d));wheel=Date.now()}},{passive:true})
+window.addEventListener('pagehide',persist)
+document.addEventListener('visibilitychange',()=>{persist();syncMotion()})
+restore(pos);visibleMotion()
+let oldW=v.clientWidth,oldH=v.clientHeight
+new ResizeObserver(()=>{
+ if(oldW===v.clientWidth&&oldH===v.clientHeight)return
+ oldW=v.clientWidth;oldH=v.clientHeight
+ restore(pos)
+}).observe(v)
+})()
+</script></body></html>
