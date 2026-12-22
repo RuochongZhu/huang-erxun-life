@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fffefa">
+<meta name="description" content="饭搭子校园食堂点评，按口味、预算和排队时间找菜，看看同学怎么说。">
+<title>饭搭子 · 校园食堂点评</title>
+<link rel="icon" href="img/icon.webp">
+<link rel="stylesheet" href="style.css">
+<script defer src="icons.js"></script>
+<script defer src="menu.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="wrap">
+<button class="brand" data-page="discover" aria-label="饭搭子首页"><img src="img/brand.webp" alt="饭搭子"></button>
+<nav aria-label="主导航">
+<button data-page="discover" aria-current="page">发现美食</button>
+<button data-page="rank">口碑榜</button>
+<button data-page="saved">我的收藏</button>
+</nav>
+<label class="search"><i data-icon="Search"></i><input id="search" type="search" placeholder="搜索菜品、食堂或窗口" aria-label="搜索菜品、食堂或窗口"></label>
+<button class="primary" id="post"><i data-icon="PencilLine"></i>写点评</button>
+</header>
+<main class="wrap">
+<section id="hero">
+<div class="intro">
+<h1><img src="img/title.webp" alt="今天吃什么？"></h1>
+<p>挑花眼了？<span>按你的偏好，</span>让饭搭子帮你选！</p>
+<button id="roll" class="primary"><i data-icon="Dices"></i>随机挑一道</button>
+</div>
+<img class="run" src="img/run.webp" alt="">
+</section>
+<section id="browse">
+<div class="bar"><h2 id="heading">食堂精选</h2>
+<div class="tools">
+<label class="pick"><i data-icon="Store"></i><select id="hall" aria-label="选择食堂"><option value="0">全部食堂</option><option value="1">一食堂</option><option value="2">二食堂</option><option value="3">三食堂</option></select><i data-icon="ChevronDown"></i></label>
+<label class="pick" id="sortBox"><i data-icon="ArrowUpDown"></i><select id="sort" aria-label="排序方式"><option value="default">综合推荐</option><option value="score">评分最高</option><option value="count">点评最多</option><option value="cheap">价格最低</option><option value="quick">等餐最短</option></select><i data-icon="ChevronDown"></i></label>
+</div></div>
+<div id="filters" class="filters"></div>
+<div id="results" aria-live="polite"></div>
+<div id="grid" class="grid"></div>
+</section>
+</main>
+<footer class="wrap">饭搭子 · 校园食堂点评体验版<span>菜品、价格与点评为示例，收藏和个人点评仅保存在本浏览器</span></footer>
+<dialog id="sheet" aria-labelledby="dialogTitle"></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
