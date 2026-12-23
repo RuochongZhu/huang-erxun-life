@@ -20,8 +20,11 @@ const key='fandazi.demo.v1'
 let state={saved:[],reviews:{}}
 try {state=JSON.parse(localStorage.getItem(key))||state}catch{}
 function persist(){try{localStorage.setItem(key,JSON.stringify(state));return true}catch{return false}}
-function score(d){let r=state.reviews[d.id];return r?((d.rating*d.count+r.stars)/(d.count+1)).toFixed(1):d.rating.toFixed(1)}
-function count(d){return d.count+Number(!!state.reviews[d.id])}
+function score(d){
+ const list=papers(d)
+ return list.length?(list.reduce((sum,r)=>sum+r.stars,0)/list.length).toFixed(1):d.rating.toFixed(1)
+}
+function count(d){return papers(d).length||d.count}
 const tips=[
  '喜欢咸口就要半份照烧汁。不喜欢生洋葱的话，打饭时可以换成青菜。',
  '赶时间可以选细面，想打包就让师傅把面和汤分开装。',

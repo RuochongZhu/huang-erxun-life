@@ -1,7 +1,7 @@
 const clips={12:'dumpling',13:'rice',14:'noodles',15:'buns'}
 const media=id=>'dining/'+(clips[id]||id)+'.webp'
 const places=['一食堂','二食堂','三食堂']
-const people=['饭团不加盐','阿禾今天吃啥','林小满','柚子汽水','别放葱谢谢','🍊橘子同学','南门散步家','碳水研究员','白桃乌龙','早八困困鱼','跑完再吃','一颗花生','小周不晚睡','食堂观察员','小麦今天早起','宿舍长阿陈','我']
+const people=['饭团不加盐','阿禾今天吃啥','林小满','柚子汽水','别放葱谢谢','橘子同学','南门散步家','碳水研究员','白桃乌龙','早八困困鱼','跑完再吃','一颗花生','小周不晚睡','食堂观察员','小麦今天早起','宿舍长阿陈','我']
 const shops=[
  ['禾木照烧屋','日式盖饭','去骨鸡腿在铁板上现煎，薄薄刷两遍自熬的照烧汁。米饭铺底，配时蔬和鸡蛋。','照烧鸡排双拼 16|半熟蛋 2','照烧汁要半勺，鸡皮才脆。','我也喜欢少汁，最好趁热吃！','他家的蛋拌饭比加肉还香。'],
  ['老汤牛肉面','西北面食','番茄和牛骨分锅慢炖，出餐时再浇到现煮的面上。粗细可选，葱花和香菜在取餐口自取。','红烧牛肉面 14|素面 7','汤底是甜的还是酸的呀？','偏酸，能吃到炖化的番茄。','加一勺辣子，直接把汤喝完了。'],
@@ -56,12 +56,20 @@ const seeded=samples.map(([dish,who,title,tags,likes,stars,ratio,body,img],i)=>(
 const appKey='fandazi.social.v3'
 let db={posts:[],likes:[],bookmarks:[],following:[],comments:{},hearts:[],history:[]}
 try{Object.assign(db,JSON.parse(localStorage.getItem(appKey))||{})}catch{}
-const allPosts=()=>[...db.posts,...seeded]
+
 const findPost=id=>allPosts().find(p=>p.id===id)
 function thread(p){
  const d=menu[p.dish],i=seeded.indexOf(p)
  const items=i<0?[]:(i>=16?[d.good,d.bad]:[...d.thread,d.bad,d.good]).map((body,j)=>({id:p.id+'c'+j,who:j===1&&i<16?p.who:(p.who+j+3)%16,body,parent:j===1&&i<16?p.id+'c0':null,likes:Math.max(1,Math.round(p.likes/(i>0&&i<16&&j===2?8:10+j*4))),time:p.time-j*3}))
- return [...items,...(db.comments[p.id]||[])]
+ const online=remote.comments.filter(c=>c.post===p.id)
+ const all=[...items,...online,...(db.comments[p.id]||[])]
+ return all.map(c=>{
+  const parent=all.find(v=>v.id===c.parent)
+  if(!parent)return {...c,parent:null}
+  let root=parent
+  while(root.parent&&all.some(v=>v.id===root.parent))root=all.find(v=>v.id===root.parent)
+  return {...c,parent:root.id,to:c.to||person(parent)}
+ })
 }
 // 示例份量的蛋白质、碳水、脂肪（克）
 const macros=[[32,80,18],[25,69,14],[26,60,36],[31,95,32],[27,76,15],[17,50,19],[30,16,19],[20,78,23],[23,86,20],[18,55,15],[24,85,29],[23,79,25],[12,27,5],[28,81,21],[19,73,15],[16,54,21]]
