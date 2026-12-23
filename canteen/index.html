@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fffefa">
 <meta name="description" content="饭搭子校园食堂点评，按口味、预算和排队时间找菜，看看同学怎么说。">
+<link rel="preload" as="font" href="dining/title.ttf" type="font/ttf" crossorigin>
 <title>饭搭子 · 校园食堂点评</title>
 <link rel="icon" href="img/icon.webp">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=table2">
 <script defer src="icons.js"></script>
-<script defer src="menu.js"></script>
-<script defer src="app.js"></script>
+<script defer src="menu.js?v=table2"></script>
+<script defer src="app.js?v=table2"></script>
 </head>
 <body>
 <header class="wrap">
@@ -25,12 +26,13 @@
 </header>
 <main class="wrap">
 <section id="hero">
+<video id="meal" muted loop playsinline preload="none" poster="dining/noodles.webp" aria-label="筷子挑起一碗卤蛋拌面" src="dining/noodles.mp4"></video>
 <div class="intro">
-<h1><img src="img/title.webp" alt="今天吃什么？"></h1>
-<p>挑花眼了？<span>按你的偏好，</span>让饭搭子帮你选！</p>
+<h1>今天吃什么<span>？</span></h1>
+<p id="rollHint">选好口味和预算，交给饭搭子挑。</p>
 <button id="roll" class="primary"><i data-icon="Dices"></i>随机挑一道</button>
 </div>
-<img class="run" src="img/run.webp" alt="">
+<div class="film"><button id="play" aria-label="播放视频"></button><button data-detail="14">卤蛋拌面<i data-icon="ArrowRight"></i></button></div>
 </section>
 <section id="browse">
 <div class="bar"><h2 id="heading">食堂精选</h2>
@@ -43,7 +45,7 @@
 <div id="grid" class="grid"></div>
 </section>
 </main>
-<footer class="wrap">饭搭子 · 校园食堂点评体验版<span>菜品、价格与点评为示例，收藏和个人点评仅保存在本浏览器</span></footer>
+<footer class="wrap">饭搭子 · 校园食堂点评体验版<span>菜品、价格与点评为示例，个人记录仅存于本浏览器</span> <button id="sources">影像来源</button></footer>
 <dialog id="sheet" aria-labelledby="dialogTitle"></dialog>
 <div id="toast" role="status" hidden></div>
 </body></html>
