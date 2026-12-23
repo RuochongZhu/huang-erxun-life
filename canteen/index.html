@@ -2,50 +2,43 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fffefa">
-<meta name="description" content="饭搭子校园食堂点评，按口味、预算和排队时间找菜，看看同学怎么说。">
-<link rel="preload" as="font" href="dining/title.ttf" type="font/ttf" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff9ef">
+<meta name="description" content="饭搭子校园食堂社区，逛同学的晒饭帖，搜食堂窗口、查菜单和口碑。">
 <title>饭搭子 · 校园食堂点评</title>
 <link rel="icon" href="img/icon.webp">
-<link rel="stylesheet" href="style.css?v=table2">
-<script defer src="icons.js"></script>
-<script defer src="menu.js?v=table2"></script>
-<script defer src="app.js?v=table2"></script>
+<link rel="stylesheet" href="social.css?v=33">
+<script defer src="icons.js?v=33"></script>
+<script defer src="menu.js?v=33"></script>
+<script defer src="community.js?v=33"></script>
+<script defer src="social.js?v=33"></script>
 </head>
 <body>
-<header class="wrap">
-<button class="brand" data-page="discover" aria-label="饭搭子首页"><img src="img/brand.webp" alt="饭搭子"></button>
-<nav aria-label="主导航">
-<button data-page="discover" aria-current="page">发现美食</button>
-<button data-page="rank">口碑榜</button>
-<button data-page="saved">我的收藏</button>
-</nav>
-<label class="search"><i data-icon="Search"></i><input id="search" type="search" placeholder="搜索菜品、食堂或窗口" aria-label="搜索菜品、食堂或窗口"></label>
-<button class="primary" id="post"><i data-icon="PencilLine"></i>写点评</button>
-</header>
-<main class="wrap">
-<section id="hero">
-<video id="meal" muted loop playsinline preload="none" poster="dining/noodles.webp" aria-label="筷子挑起一碗卤蛋拌面" src="dining/noodles.mp4"></video>
-<div class="intro">
-<h1>今天吃什么<span>？</span></h1>
-<p id="rollHint">选好口味和预算，交给饭搭子挑。</p>
-<button id="roll" class="primary"><i data-icon="Dices"></i>随机挑一道</button>
+<div class="layout">
+<aside><button class="brand" data-page="discover"><svg viewBox="0 0 54 54" width="51" height="51" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25" aria-hidden="true">
+<path d="M6 25C4 20 6 15 13 15Q14 7 23 9Q28 2 34 11Q42 10 43 18Q49 18 48 25" fill="#fffefa"/>
+<path d="M15 18L17 17M25 13L27 14M37 16L36 18M46 11L50 7M40 6L41 2M49 16L53 15"/>
+<path d="M20 42L18 47Q23 50 35 47L33 41M3 23Q27 26 51 23C50 51 5 52 3 23Z" fill="#ed7044"/>
+<path d="M17 31V33M35 31V33M23 34Q26 39 29 34" stroke-width="3"/>
+<path d="M7 27Q9 34 11 34" stroke="white"/></svg><span>饭搭子</span></button>
+<nav id="nav" aria-label="主导航"></nav>
+<button id="lucky" data-draw><i class="mascot"></i><b>今天吃什么？</b><span>抽一道 <i data-icon="Dices"></i></span></button>
+<div class="bottom"><button id="sources" data-modal="credits">影像来源</button><p>示例数据 · 内容仅存本机</p></div>
+</aside>
+<div class="workspace">
+<header>
+<button class="loc" id="loc"></button>
+<div class="searchArea">
+<form id="form" role="search">
+<input type="search" id="search" autocomplete="off" placeholder="搜窗口 / 菜 / #话题" aria-label="搜索窗口、菜品、帖子或话题"><button aria-label="搜索"><i data-icon="Search"></i></button></form>
+<div id="suggest" hidden></div>
 </div>
-<div class="film"><button id="play" aria-label="播放视频"></button><button data-detail="14">卤蛋拌面<i data-icon="ArrowRight"></i></button></div>
-</section>
-<section id="browse">
-<div class="bar"><h2 id="heading">食堂精选</h2>
-<div class="tools">
-<label class="pick"><i data-icon="Store"></i><select id="hall" aria-label="选择食堂"><option value="0">全部食堂</option><option value="1">一食堂</option><option value="2">二食堂</option><option value="3">三食堂</option></select><i data-icon="ChevronDown"></i></label>
-<label class="pick" id="sortBox"><i data-icon="ArrowUpDown"></i><select id="sort" aria-label="排序方式"><option value="default">综合推荐</option><option value="score">评分最高</option><option value="count">点评最多</option><option value="cheap">价格最低</option><option value="quick">等餐最短</option></select><i data-icon="ChevronDown"></i></label>
+<span class="sectionTitle" hidden></span>
+<button class="primary publish" aria-label="发布帖子" data-compose><i data-icon="Plus"></i>发布</button>
+<button class="mobileLucky" data-draw aria-label="今天吃什么，随机选菜"><i class="mascot"></i></button>
+</header>
+<main id="main"></main><footer><button data-modal="credits">影像来源</button> · 示例数据 · 内容仅存本机</footer>
 </div></div>
-<div id="filters" class="filters"></div>
-<div id="results" aria-live="polite"></div>
-<div id="grid" class="grid"></div>
-</section>
-</main>
-<footer class="wrap">饭搭子 · 校园食堂点评体验版<span>菜品、价格与点评为示例，个人记录仅存于本浏览器</span> <button id="sources">影像来源</button></footer>
-<dialog id="sheet" aria-labelledby="dialogTitle"></dialog>
+<dialog id="layer" aria-label="详情"></dialog>
 <div id="toast" role="status" hidden></div>
 </body></html>

@@ -22,8 +22,6 @@ try {state=JSON.parse(localStorage.getItem(key))||state}catch{}
 function persist(){try{localStorage.setItem(key,JSON.stringify(state));return true}catch{return false}}
 function score(d){let r=state.reviews[d.id];return r?((d.rating*d.count+r.stars)/(d.count+1)).toFixed(1):d.rating.toFixed(1)}
 function count(d){return d.count+Number(!!state.reviews[d.id])}
-function match(d){return (!hall||d.h===hall)&&(!query||query.split(/\s+/).every(s=>(d.name+d.place+d.tags+d.good).includes(s)))&&(!savedOnly||state.saved.includes(d.id))&&filters.every(k=>tests[k](d))}
-const tests={本周上新:d=>d.fresh,视频实拍:d=>!!clips[d.id],十元以内:d=>d.price<=10,不用久等:d=>d.wait<=5,不吃辣:d=>d.tags.includes('不辣'),高分推荐:d=>score(d)>=4.7,香辣过瘾:d=>!d.tags.includes('不辣')}
 const tips=[
  '喜欢咸口就要半份照烧汁。不喜欢生洋葱的话，打饭时可以换成青菜。',
  '赶时间可以选细面，想打包就让师傅把面和汤分开装。',
