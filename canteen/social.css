@@ -440,6 +440,7 @@ nav button{position:relative;isolation:isolate}
 .topicList button>span{color:var(--mark)}
 .topicList button small{margin-left:5px;font-size:13px}
 .topicList [aria-pressed=true]{color:var(--warm)}
+.topicList [aria-pressed=true]:after{left:0;width:min(4.2em,100%);bottom:2px}
 .masonry{display:grid;gap:clamp(16px,1.6vw,27px);grid-template-columns:repeat(var(--cols),minmax(0,1fr));align-items:start;margin-top:18px}
 .masonry>div{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
 .tile{min-width:0}

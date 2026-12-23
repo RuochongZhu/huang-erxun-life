@@ -46,9 +46,9 @@ function controlId(el){
  if(!data.length)return ''
  return [el.id,...data.flat()].join(':')
 }
-function focusSource(key){
+function focusSource(key,scope=s.modal?layer:document){
  if(!key)return
- const found=$$('button',s.modal?layer:document).find(el=>controlId(el)===key&&el.offsetWidth&&!el.closest('[inert]'))
+ const found=$$('button',scope).find(el=>controlId(el)===key&&el.offsetWidth&&!el.closest('[inert]'))
  found?.focus({preventScroll:true})
 }
 function capture(){
@@ -342,11 +342,30 @@ function overlay(){
    return heading('影像来源')+'<div class="fields"><p>成品照片和短片来自 Pexels，用作菜品示意。窗口与带示例标识的帖子为演示数据，公开图文由用户上传，营养为每份估算。饭团使用 Sculta 建模。</p><div id="credits">读取中…</div></div>'
  }
 }
-function content(){
+function showFace(b,on,moving=false){
+  const frame=b.closest('.frame')
+  frame.classList.toggle('flipped',on)
+  if(moving&&!motion.matches){
+   frame.classList.add('turning')
+   clearTimeout(frame.lightTimer)
+   frame.lightTimer=setTimeout(()=>frame.classList.remove('turning'),470)
+  }
+  $('.front',frame).inert=on;$('.reverse',frame).inert=!on
+  b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'翻回照片':'翻卡查看热评与营养')
+  b.innerHTML=fold(on)
+}
+function content(keepFocus=true){
+ const active=keepFocus&&root.contains(document.activeElement)?document.activeElement:null
+ const note=active?.closest('.tile')?.dataset.note
+ const key=controlId(active)
  root.innerHTML=statusLine()+(s.authorId?showProfile(s.authorId):s.page==='discover'?discover():s.page==='rank'?ranking():personal())
 
  if(s.moreHits)$('[data-hits]')?.click()
- for(const el of $$('.tile'))if(s.flipIds?.includes(el.dataset.note))$('[data-flip]',el).click()
+ for(const el of $$('.tile'))if(s.flipIds?.includes(el.dataset.note))showFace($('[data-flip]',el),true)
+ if(key){
+  const scope=note?$('.tile[data-note="'+CSS.escape(note)+'"]',root):root
+  if(scope)focusSource(key,scope)
+ }
 }
 function paint(){
 
@@ -361,7 +380,7 @@ function paint(){
  input.value=s.query
  if($('#toast')?.parentElement===layer)document.body.append($('#toast'))
  if(layer.open&&!s.modal)layer.close()
- if(!s.modal||!root.childElementCount||layer.open)content()
+ if(!s.modal||!root.childElementCount||layer.open)content(false)
  if(s.modal){
   layer.className=s.modal;layer.innerHTML=overlay()
   layer.setAttribute('aria-label',$('h2',layer)?.textContent||'详情')
@@ -577,15 +596,14 @@ document.addEventListener('click',async e=>{
   }
  }
  else if('flip' in a){
-  const frame=b.closest('.frame'),on=frame.classList.toggle('flipped')
-  if(e.isTrusted&&!motion.matches){
-   frame.classList.add('turning')
-   clearTimeout(frame.lightTimer)
-   frame.lightTimer=setTimeout(()=>frame.classList.remove('turning'),470)
-  }
-  $('.front',frame).inert=on;$('.reverse',frame).inert=!on
-  b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'翻回照片':'翻卡查看热评与营养')
-  b.innerHTML=fold(on)
+  const id=b.closest('.tile').dataset.note
+  const on=!b.closest('.frame').classList.contains('flipped')
+  showFace(b,on,true)
+  const turned=new Set(s.flipIds)
+  if(on)turned.add(id)
+  else turned.delete(id)
+  s.flipIds=[...turned]
+  history.replaceState(s,'')
  }else if(a.post||a.chat){
   const origin=!s.modal&&a.post?b.closest('.tile')?.querySelector('.front')?.getBoundingClientRect():null
   const source=b.closest('.tile')?.querySelector('.miniSlides')
@@ -647,7 +665,7 @@ sync().then(ok=>{
 async function checkVersion(){
  try{
   const version=await fetch('release.json',{cache:'no-store'}).then(r=>r.json())
-  if(version.version>42)$('#upgrade').hidden=false
+  if(version.version>43)$('#upgrade').hidden=false
  }catch{}
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVersion()})
