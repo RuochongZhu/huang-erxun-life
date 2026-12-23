@@ -847,3 +847,108 @@ dialog[open].post{animation:none}
  .reverse em{font-size:11px}
  .reverse q{font-size:12px}
 }
+
+/* 抽签。整叠只有最上面一张是活动票面。 */
+.mobileLucky{position:relative;align-items:center;justify-content:center;isolation:isolate}
+.mobileLucky span{position:absolute;right:-4px;bottom:-4px;padding:0 4px 1px;white-space:nowrap;font-size:11px;line-height:1.32;transform:rotate(-8deg);border-radius:5px 3px 6px 3px;color:#fffdf4;background:#ae401b;box-shadow:1px 1px 2px #66340e42;pointer-events:none}
+@media(min-width:921px){
+ #lucky span{border:1px solid #ad5225;border-radius:7px 4px 6px 5px;padding:3px 10px;margin-top:5px;background:#fff5de;transform:rotate(-1deg);box-shadow:1px 2px #ead6b8}
+}
+dialog.draw{width:min(526px,96%);max-height:min(95dvh,940px);background:#faf6eb;overflow-x:hidden;overflow-y:auto}
+.draw .dialogHead{padding:9px 22px;background:#faf6eb;border-bottom:0}
+.draw .dialogHead h2{font-size:21px}
+.draw .shopBody{padding:17px 28px 24px}
+.slipDeck{position:relative;isolation:isolate;perspective:950px;--accent:#a73a20;--faded:#ad5b35}
+.slipDeck[data-hall-ink="2"]{--accent:#406549;--faded:#658462}
+.slipDeck[data-hall-ink="3"]{--accent:#354f78;--faded:#687595}
+.slipDeck:before,.slipDeck:after{position:absolute;content:"";pointer-events:none;border-radius:3px;inset:1% 2px -4px;transform:rotate(-2.25deg);box-shadow:2px 5px 13px #61391433;z-index:-2;background:linear-gradient(109deg,#ead8ae,#d5b281)}
+.slipDeck:after{transform:rotate(1.52deg);inset:1% 1px -5px;z-index:-1;background:#ffefcf;border:1px solid #c7aa75}
+.mealTicket{--glow:28%;position:relative;transform-origin:50% 82%;touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;filter:drop-shadow(1px 2px 1px #7046194a) drop-shadow(3px 6px 8px #512b1626)}
+.ticketFace{position:relative;--stub:84px;padding:0 16px;
+ background:radial-gradient(ellipse 75% 130% at var(--glow) 0%,#fffdf5a3,transparent 90%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='96' viewBox='0 0 112 96'%3E%3Cpath d='M35 70l2 -2M7 53l6 -3M4 40l4 -4M39 53l2 -4M78 54l2 -2M27 12l8 -3M26 18l8 -2M98 83l7 -3M96 51l4 -1M58 90l3 -4M72 68l9 -1M77 56l3 -2M95 68l8 -2M23 58l2 -4M81 51l7 -4M10 22l3 -1M101 7l5 -1M88 78l9 -4M77 60l3 -4M82 82l2 -4M30 51l4 -2M2 40l7 -4M55 19l9 -3M47 9l2 -3M50 11l3 -4M26 64l5 -4M81 28l3 -1M4 4l4 -1M72 21l3 -2M25 21l2 -4M61 60l2 -1M11 59l7 -1M9 68l8 -4M22 46l5 -3M71 55l5 -4M102 2l8 -3M30 43l9 -2M65 81l7 -3M93 10l3 -4M11 74l7 -3M36 63l4 -1M66 1l9 -3M77 21l3 -3M11 89l9 -1M80 33l6 -3M92 86l9 -2M15 34l2 -4M15 29l8 -4M11 83l8 -1M49 74l9 -4M73 67l9 -2M106 81l3 -2M11 64l5 -3M11 58l4 -3M90 31l3 -2M13 59l8 -2M49 48l5 -1M39 84l2 -3M23 68l7 -1M35 14l4 -4M10 67l6 -2M67 4l6 -2M44 38l3 -1M48 54l7 -4M48 79l7 -1M58 60l4 -3M100 74l3 -2M66 74l9 -2M90 19l2 -1M26 55l2 -3M49 80l3 -1M81 2l6 -2M76 13l8 -3M75 75l2 -4M17 88l6 -2M26 38l3 -3M4 76l9 -2M58 86l7 -1M80 34l8 -2M85 17l5 -1M93 19l3 -4M28 1l4 -1M0 79l8 -3M28 63l9 -3M0 33l5 -4M92 68l3 -2' fill='none' stroke='%23a97640' stroke-opacity='.13' stroke-width='.6'/%3E%3C/svg%3E"),linear-gradient(113deg,#fff4d6 25%,#ffeec7 87%,#f1d9af);
+ mask:radial-gradient(circle at 50% 0,transparent 3px,#000 3.7px) center top/14px 100% repeat-x,radial-gradient(circle at 50% 100%,transparent 3px,#000 3.7px) center bottom/14px 100% repeat-x,radial-gradient(circle at 0 calc(100% - var(--stub)),transparent 9px,#000 10px),radial-gradient(circle at 100% calc(100% - var(--stub)),transparent 9px,#000 10px);mask-composite:intersect}
+.ticketFace:before,.ticketFace:after{content:"";position:absolute;pointer-events:none;inset:10px 8px;border:1.65px solid var(--accent);opacity:.75}
+.ticketFace:after{inset:13px 11px;border-width:.7px;opacity:.56}
+.mealTicket.pulling{cursor:grabbing;filter:drop-shadow(2px 8px 1px #61432520) drop-shadow(8px 16px 12px #48270a35)}
+.ticketHead{display:flex;align-items:center;justify-content:space-between;padding:21px 6px 7px;gap:6px;color:var(--accent);white-space:nowrap}
+.ticketHead .flower{width:25px;height:25px}
+.ticketHead span,.ticketHead small{font-size:14px;color:inherit}
+.ticketHead b{font-size:21px;letter-spacing:.16em}
+.mealTicket .shopCover{overflow:visible;position:relative;margin:0 5px;height:clamp(144px,28vh,242px);border-radius:2px}
+.mealTicket .shopCover img{object-fit:cover;pointer-events:none;border:1px solid #72462f61;outline:1px solid #fff4d999;outline-offset:-4px;border-radius:2px}
+.mealTicket .shopCover img.d15{object-position:78% 50%}
+.mealTicket .shopCover img.d14{object-position:74% 50%}
+.mealTicket .luckyTitle{gap:9px;align-items:center;padding:16px 12px 9px 3px;margin:0;color:#36261b}
+.mealTicket .luckyTitle h2{font-size:25px;line-height:1.23;letter-spacing:.01em}
+.mealTicket .ticketPrice{font-size:34px;line-height:1.1;color:var(--accent);white-space:nowrap;margin-left:auto;transform:rotate(-4deg);position:relative}
+.ticketPrice:after{content:"";position:absolute;bottom:-3px;left:1px;right:-4px;height:6px;transform:rotate(-4deg);background:currentColor;opacity:.68;clip-path:polygon(0 63%,14% 41%,81% 6%,100% 19%,71% 42%,86% 68%,48% 57%,6% 91%,50% 39%)}
+.mealTicket .mascot{width:65px;height:65px}
+.mealTicket .ticketStub{height:var(--stub);position:relative;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:0 9px 11px;color:#473121}
+.ticketStub:before{content:"";position:absolute;inset:0 -4px auto;height:1px;background:repeating-linear-gradient(90deg,var(--accent) 0 5px,transparent 5px 11px);opacity:.62}
+.ticketStub b{font-size:18px;color:var(--accent)}
+.ticketStub .place{font-size:15px;white-space:nowrap;gap:4px;color:#544334;margin-top:1px}
+.ticketWait{display:flex;align-items:center;white-space:nowrap;gap:6px;font-size:16px;color:#574228}
+.stamp{position:absolute;bottom:-11px;right:12px;z-index:1;width:70px;height:70px;display:grid;place-items:center;transform:rotate(-14deg);font-size:20px;font-weight:bold;background:#fff5daef;color:#b4361d;border-radius:51% 49% 48% 53%;box-shadow:1px 2px 3px #54302128;-webkit-text-stroke:.47px;animation:stamping .44s cubic-bezier(.23,.74,.24,1) .14s backwards}
+.stamp svg{position:absolute;width:100%;height:100%;inset:0}
+@keyframes stamping{0%{transform:scale(1.8) rotate(-26deg);opacity:0}56%{transform:scale(.94) rotate(-14deg);opacity:1}77%{transform:scale(1.03) rotate(-13deg)}}
+.ticketFoot{display:grid;grid-template-columns:1fr auto 1fr;gap:4px;align-items:center;padding:24px 0 15px;border-bottom:1px dashed #d7c6aa}
+.ticketFoot>span{display:flex;align-items:center;gap:4px;color:#78614a;font-size:14px;white-space:nowrap}
+.ticketFoot [data-again]{background:#b64221;color:#fff;font-size:18px;box-shadow:0 3px 0 #853e22;padding:10px 24px;min-height:44px}
+.ticketFoot .shopSave{justify-self:end;min-height:44px;width:44px}
+.ticketNote{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:16px;color:#665344;font-size:14px}
+.ticketNote span:last-child{margin-left:auto;white-space:nowrap}
+.draw .reader>p{font-size:15px;margin:10px 0}
+.draw .tip{background:#edf0df}
+.inkBit{position:fixed;pointer-events:none;z-index:30;line-height:0;filter:drop-shadow(1px 2px 1px #78470b26)}
+.inkBit svg{fill:currentColor;stroke-width:1.25}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ [data-flip]:hover svg{transform:scale(calc(1.07 + .13 * var(--lift,0))) rotate(calc(-3deg - 6deg * var(--lift,0)));filter:drop-shadow(-2px calc(-2px - 3px * var(--lift,0)) 3px #60361566) brightness(calc(1 + .06 * var(--lift,0)));transition-duration:.10s}
+}
+@media(max-width:540px){
+ .draw .shopBody{padding:11px 18px 19px}
+ .draw .dialogHead{padding:8px 16px 5px}
+ .draw .dialogHead h2{font-size:18px}
+ .ticketFace{--stub:76px;padding-inline:13px}
+ .ticketHead{padding-inline:5px;gap:4px}
+ .ticketHead b{font-size:18px;letter-spacing:.12em}
+ .ticketHead .flower{width:22px;height:22px}
+ .ticketHead span,.ticketHead small{font-size:13px}
+ .mealTicket .shopCover{height:clamp(136px,48vw,230px)}
+ .mealTicket .luckyTitle{gap:6px;padding:14px 9px 9px 3px}
+ .mealTicket .mascot{height:52px;width:52px}
+ .mealTicket .luckyTitle h2{font-size:21px}
+ .mealTicket .ticketPrice{font-size:28px}
+ .stamp{width:58px;height:58px;font-size:17px;right:7px}
+ .mealTicket .ticketStub{padding-inline:6px}
+ .ticketStub b{font-size:17px}
+ .ticketStub .place,.ticketWait{font-size:13px;gap:3px}
+ .ticketWait svg,.ticketStub .place svg{width:14px}
+ .ticketFoot [data-again]{padding:8px 19px;font-size:16px}
+ .ticketNote{font-size:13px;gap:7px}
+ .ticketNote span:last-child{margin:0}
+}
+@media(max-width:359px){
+ .draw .shopBody{padding-inline:14px}
+ .draw .dialogHead h2{font-size:16px}
+ .ticketHead span,.ticketHead small{font-size:12px}
+ .ticketHead b{font-size:16px}
+ .ticketHead .flower{width:18px;height:18px}
+ .ticketStub .place,.ticketWait{font-size:12px}
+ .ticketStub b{font-size:15px}
+ .ticketWait svg{display:none}
+ .mealTicket .luckyTitle h2{font-size:18px}
+ .mealTicket .mascot{width:42px;height:42px}
+ .mealTicket .ticketPrice{font-size:24px}
+ .ticketFoot>span{font-size:12px;gap:1px}
+ .ticketFoot [data-again]{padding-inline:13px}
+}
+@media(max-height:655px){
+ .draw .dialogHead{padding-block:3px}
+ .mealTicket .shopCover{height:clamp(88px,25vh,163px)}
+ .mealTicket .luckyTitle{padding-block:7px 3px}
+ .mealTicket .mascot{width:46px;height:46px}
+ .ticketFace{--stub:69px}
+ .ticketFoot{padding-block:18px 12px}
+}
+/* 抽签时才看得见的下一张票背，压暗墨纹。 */
+.slipDeck:after{background:#fff0d3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'%3E%3Cg stroke='%23aa652e' fill='none' stroke-width='1.3' stroke-opacity='.18' stroke-linecap='round'%3E%3Cpath d='M15 24Q25 26 37 24Q35 35 26 35Q18 35 15 24M22 35L21 37Q26 38 31 37L30 35M18 24Q16 21 21 21Q21 18 26 20Q32 18 32 22L35 24M22 17Q19 15 22 13M27 17Q24 14 27 12M32 18Q29 16 32 14M3 0Q4 3 0 4M49 0Q48 4 52 4M52 48Q48 48 49 52M0 49Q4 48 3 52'/%3E%3C/g%3E%3C/svg%3E") center}

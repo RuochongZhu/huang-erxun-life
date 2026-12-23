@@ -261,10 +261,9 @@ function reviewBlock(person,stars,text){
 function shopView(d,lucky=false){
  const own=myReview(d),related=allPosts().filter(p=>p.dish===d.id&&!p.hidden&&!localPost(p)),video=related.find(p=>p.clip)
  const jump=related.length?`<button data-related aria-controls="related">同学帖 ${related.length} ${icon('ArrowDown',16)}</button>`:'<small class="noRelated">暂无同学帖</small>'
- return heading(lucky?'今天就吃它！':'窗口详情',jump)+`<div class="reader shopBody">${lucky?`<div class="luckyTitle"><i class="mascot"></i><h2>${d.name} · ¥${d.price}</h2><button data-again>${icon('Shuffle',16)} 换一道</button></div>`:''}
- <div class="shopCover">${video?picture(video):`<img class="dish" src="${media(d.id)}" alt="${d.name}">`}</div>
+ return heading(lucky?'今天吃什么？':'窗口详情',jump)+`<div class="reader shopBody">${lucky?mealSlip(d):`<div class="shopCover">${video?picture(video):`<img class="dish" src="${media(d.id)}" alt="${d.name}">`}</div>
  <div class="row"><h2>${d.shop}</h2>${shopSave(d)}</div><div class="metas">${stars(d)}<span>${count(d)} 条${papers(d).length?'点评':'示例'}</span>¥${d.price}/人 · 约 ${d.wait} 分钟</div>
- ${locationLabel(d)}<div class="place">${icon('Clock',15)}${d.hours}</div>
+ ${locationLabel(d)}<div class="place">${icon('Clock',15)}${d.hours}</div>`}
  <p>${d.desc}</p><div class="tip">${tips[d.id]}</div>
  <h3>菜单</h3>${d.items.map(([name,price])=>`<div class="row menuLine">${name}<b>¥${price}</b></div>`).join('')}
  ${related.length?`<h3 id="related" tabindex="-1">相关帖子 <small>${related.length} 篇</small></h3>`:''}
@@ -292,14 +291,113 @@ function reviewForm(d){
  return heading(own?'修改点评':'写点评')+`<form class="fields" id="reviewForm"><h3>${d.shop} · ${d.name}</h3><div class="stars">${[1,2,3,4,5].map(v=>`<button type="button" data-star="${v}" class="${v<=own?.stars?'lit':''}" aria-pressed="${v===own?.stars}" aria-label="${v} 星">${icon('Star',30)}</button>`).join('')}</div>
  <label>你的感受<textarea name="words" maxlength="200" placeholder="口味、份量、排队时间怎么样？" required>${h(own?.body)}</textarea></label><small>以「${h(myName())}」公开，计入评分</small><button class="primary">公开点评</button></form>`
 }
-function draw(again=false){
- let pool=menu.filter(d=>matching(d))
- if(s.page==='discover'&&(s.tag||s.query))pool=pool.filter(d=>posts().some(p=>p.dish===d.id)||s.query&&!s.query.startsWith('#')&&contains(keywords(d)))
- if(!pool.length)return toast('没有符合条件的菜，试试放宽筛选')
- if(again)pool=pool.filter(d=>d.id!==+s.id)
- if(!pool.length)return toast('符合条件的只有这一道哦')
- go({modal:'draw',id:pool[Math.floor(Math.random()*pool.length)].id},again)
+function mealSlip(d){
+ const number=String((s.drawn||[]).length||1).padStart(2,'0')
+ const blossom=`<svg aria-hidden="true" viewBox="0 0 32 32" class="flower" fill="none" stroke="currentColor" stroke-width="1.1">${[0,45,90,135,180,225,270,315].map(angle=>`<path transform="rotate(${angle} 16 16)" d="M16 11Q10 7 16 1Q22 7 16 11Z"/>`).join('')}<circle cx="16" cy="16" r="3"/><path d="M14 16h4M16 14v4"/></svg>`
+ return `<div class="slipDeck" data-hall-ink="${d.h}">
+  <section class="mealTicket" data-ticket="${d.id}" aria-label="抽到的餐点" aria-live="polite" aria-atomic="true">
+   <div class="ticketFace">
+    <div class="ticketHead">${blossom}<span>饭 搭 子</span><b>校园饭签</b><small>第 ${number} 签</small>${blossom}</div>
+    <div class="shopCover"><img class="dish d${d.id}" src="${media(d.id)}" fetchpriority="high" alt="${d.name}" draggable="false">
+     <div class="stamp" aria-hidden="true"><svg viewBox="0 0 76 76" fill="none" stroke="currentColor" stroke-linecap="round">
+      <path d="M66 20A33 33 0 1 1 55 9M57 10L62 14M65 18L63 15M5 32Q-1 56 26 69M37 4Q22 4 15 14" stroke-width="2.4"/>
+      <circle cx="38" cy="38" r="29" stroke-dasharray="4 1 1 1 3 2"/>
+      <path d="M20 49Q38 53 55 49M24 53L52 52M31 21L33 25M39 18V24M46 21L44 25M36 58L38 57L40 59" stroke-width="2"/>
+     </svg>开饭</div>
+    </div>
+    <div class="luckyTitle"><i class="mascot" aria-hidden="true"></i><h2>${d.name}</h2><b class="ticketPrice">¥${d.price}</b></div>
+    <div class="ticketStub"><div><b>${d.shop}</b>${locationLabel(d)}</div><span class="ticketWait">${icon('Clock',16)}约 ${d.wait} 分钟</span></div>
+   </div>
+  </section>
+ </div>
+ <div class="ticketFoot"><span>${icon('ArrowLeft',15)} 左右滑 ${icon('ArrowRight',15)}</span><button class="primary" data-again>${icon('Shuffle',17)} 换一道</button>${shopSave(d)}</div>
+ <div class="ticketNote">${stars(d)}<span>${count(d)} 条${papers(d).length?'点评':'示例'}</span><span>${icon('Clock',15)} ${d.hours}</span></div>`
 }
+function drawPool(){
+ let pool=menu.filter(d=>matching(d))
+ if(s.page==='discover'&&(s.tag||s.query)){
+  const matches=new Set(posts().map(p=>p.dish))
+  pool=pool.filter(d=>matches.has(d.id)||s.query&&!s.query.startsWith('#')&&contains(keywords(d)))
+ }
+ return pool
+}
+function draw(again=false,direction=1){
+ if(again&&(s.modal!=='draw'||!layer.open||returning))return false
+ const all=drawPool()
+ if(!all.length){toast('没有符合条件的菜，试试放宽筛选');return false}
+ let drawn=again?(s.drawn||[+s.id]).filter(id=>all.some(d=>d.id===id)):[]
+ let pool=all.filter(d=>!drawn.includes(d.id))
+ if(!pool.length){
+  pool=all.filter(d=>d.id!==+s.id)
+  drawn=[]
+ }
+ if(!pool.length){toast('符合条件的只有这一道哦');return false}
+ const id=pool[Math.floor(Math.random()*pool.length)].id
+ const old=again?controlId(document.activeElement):''
+ go({modal:'draw',id,drawn:[...drawn,id]},again)
+ const ticket=$('.mealTicket',layer)
+ if(again&&old)focusSource(old)
+ if(!layer.contains(document.activeElement))$('[data-again]',layer).focus({preventScroll:true})
+ if(!motion.matches){
+  ticket.animate([
+   {transform:again?`translateX(${direction*-23}%) rotate(${direction*-7}deg) scale(.93)`:'translateY(-12%) rotateX(14deg) rotate(-6deg) scale(.86)',opacity:.28},
+   {transform:'translateY(1.5%) rotate(1.2deg) scale(1.01)',opacity:1,offset:.72},
+   {transform:'none'}
+  ],{duration:again?360:450,easing:'cubic-bezier(.17,.8,.23,1)'})
+ }
+ return true
+}
+let pull=null
+layer.addEventListener('pointerdown',e=>{
+ const ticket=e.target.closest('.mealTicket')
+ if(!ticket||!e.isPrimary||e.button!==0)return
+ ticket.getAnimations().forEach(a=>a.cancel())
+ pull={ticket,id:e.pointerId,x:e.clientX,y:e.clientY,time:e.timeStamp,width:ticket.offsetWidth}
+ ticket.setPointerCapture(e.pointerId)
+})
+layer.addEventListener('pointermove',e=>{
+ if(!pull||e.pointerId!==pull.id)return
+ const {ticket,x,y,width}=pull
+ const dx=e.clientX-x,dy=e.clientY-y
+ if(!pull.active){
+  if(Math.abs(dy)>7&&Math.abs(dy)>Math.abs(dx)){pull=null;return}
+  if(Math.abs(dx)<7)return
+  pull.active=true
+  ticket.classList.add('pulling')
+ }
+ if(motion.matches)return
+ const ratio=Math.max(-1,Math.min(1,dx/width))
+ ticket.style.transform=`translateX(${dx*.82}px) rotateY(${ratio*19}deg) rotateZ(${ratio*13}deg) translateY(${Math.min(18,Math.abs(dy)*.1)}px)`
+ ticket.style.setProperty('--glow',Math.round(50+ratio*72)+'%')
+})
+function letGo(e,cancelled=false){
+ if(!pull||pull.id!==e.pointerId)return
+ const {ticket,x,active,time,width}=pull
+ pull=null
+ if(!active||!ticket.isConnected)return
+ const dx=e.clientX-x,sign=dx<0?-1:1
+ const distance=Math.abs(dx),speed=distance/Math.max(30,e.timeStamp-time)
+ const change=!cancelled&&(distance>Math.min(86,width*.21)||(distance>38&&speed>.6))
+ const at=ticket.style.transform
+ ticket.classList.remove('pulling')
+ ticket.style.removeProperty('transform')
+ ticket.style.removeProperty('--glow')
+ if(change&&drawPool().length>1){
+  if(motion.matches){draw(true,sign);return}
+  const toss=ticket.animate([{transform:at},{transform:`translateX(${sign*110}%) rotate(${sign*19}deg)`,opacity:0}],{duration:150,easing:'ease-in',fill:'forwards'})
+  toss.onfinish=()=>{if(ticket.isConnected&&layer.open){if(!draw(true,sign))toss.cancel()}}
+  return
+ }
+ if(change)draw(true,sign)
+ if(!motion.matches&&at)ticket.animate([{transform:at},{transform:`translateX(${-sign*4}px) rotate(${-sign*.8}deg)`,offset:.7},{transform:'none'}],{duration:300,easing:'cubic-bezier(.2,.8,.3,1)'})
+}
+layer.addEventListener('pointerup',e=>letGo(e))
+for(const type of ['pointercancel','lostpointercapture'])layer.addEventListener(type,e=>letGo(e,true))
+layer.addEventListener('keydown',e=>{
+ if(s.modal!=='draw'||e.altKey||e.metaKey||e.ctrlKey||!['ArrowLeft','ArrowRight'].includes(e.key))return
+ e.preventDefault()
+ if(!e.repeat)draw(true,e.key==='ArrowLeft'?-1:1)
+})
 function options(k,values){
  return `<div class="choices">${Object.entries(values).map(([v,t])=>`<label><input type="radio" name="${k}" value="${v}" ${String(s[k])===v?'checked':''}><span>${t}</span></label>`).join('')}</div>`
 }
@@ -416,7 +514,7 @@ function paint(){
  input.value=s.query
  if($('#toast')?.parentElement===layer)document.body.append($('#toast'))
  if(layer.open&&!s.modal)layer.close()
- if(!s.modal||!root.childElementCount||layer.open)content(false)
+ if(!s.modal||!root.childElementCount||layer.open&&s.modal!=='draw')content(false)
  if(s.modal){
   layer.className=s.modal;layer.innerHTML=overlay()
   layer.setAttribute('aria-label',$('h2',layer)?.textContent||'详情')
@@ -542,6 +640,51 @@ function glide(el,origin,returning=false){
  const drift=returning?Math.min(.15,18/Math.max(Math.abs(x),Math.abs(y))):1
  el.animate([{transform:`translate(${x*drift}px,${y*drift}px) scale(${scale})`,borderRadius:'16px',opacity:returning?.42:1},{transform:'none',borderRadius:returning?'13px':'0',opacity:1}],{duration:returning?225:295,easing:'cubic-bezier(.18,.8,.25,1)'})
 }
+// Only show these flourishes after a successful action.
+function pencilFeedback(el,kind){
+ if(!el?.isConnected||motion.matches)return
+ const r=($('svg',el)||el).getBoundingClientRect()
+ if(!r.width||r.top>innerHeight||r.bottom<0)return
+ const x=r.left+r.width/2,y=r.top+r.height/2
+ const dest=!s.modal&&kind==='bookmarks'?$('nav [data-page="saved"] svg'):null
+ const paper=el.closest('dialog')||document.body
+ function flourish(symbol,size,color,frames,duration){
+  const bit=document.createElement('i')
+  bit.className='inkBit'
+  bit.setAttribute('aria-hidden','true')
+  bit.style.cssText=`left:${x-size/2}px;top:${y-size/2}px;color:${color}`
+  bit.innerHTML=icon(symbol,size)
+  paper.append(bit)
+  const flight=bit.animate(frames,{duration,easing:'cubic-bezier(.23,.6,.36,1)'})
+  flight.finished.then(()=>bit.remove(),()=>bit.remove())
+ }
+ if(dest){
+  const box=dest.getBoundingClientRect(),dx=box.left+box.width/2-x,dy=box.top+box.height/2-y
+  flourish('Bookmark',19,'#cc7123',[
+   {transform:'translate(0,0) scale(.65) rotate(4deg)'},
+   {transform:`translate(${dx*.48+Math.sign(-dx)*19}px,${dy*.45-36}px) scale(1.17) rotate(-20deg)`,offset:.48},
+   {transform:`translate(${dx}px,${dy}px) scale(.54) rotate(0)`,opacity:.15}
+  ],500)
+  dest.animate([{transform:'scale(.96)'},{transform:'scale(1.25) rotate(-12deg)',color:'#b5431d'},{transform:'none'}],{duration:275,delay:405})
+ }else{
+  const love=kind==='likes'
+  for(const i of [-1,0,1]){
+   flourish(love&&i===0?'Heart':'Sparkles',i?11:19,love?'#e05030':'#bd6417',[
+    {opacity:0,transform:'scale(.36)'},
+    {opacity:1,transform:`translate(${i*14}px,-17px) rotate(${i*21}deg) scale(1.1)`,offset:.36},
+    {opacity:0,transform:`translate(${i*23}px,${i?-30:-43}px) rotate(${i*30-12}deg) scale(.56)`}
+   ],480)
+  }
+ }
+}
+root.addEventListener('pointermove',e=>{
+ if(motion.matches||e.pointerType==='touch')return
+ const corner=e.target.closest('[data-flip]')
+ if(!corner)return
+ const rect=corner.getBoundingClientRect()
+ const lift=Math.max(0,Math.min(1,(rect.bottom-e.clientY+rect.right-e.clientX)/72))
+ corner.style.setProperty('--lift',lift.toFixed(2))
+})
 function animate(el){
  if(!motion.matches)el.animate([{transform:'scale(1)'},{transform:'scale(1.15)'},{transform:'scale(1)'}],{duration:260,easing:'ease-out'})
 }
@@ -670,13 +813,14 @@ document.addEventListener('click',async e=>{
    $('span',el).textContent=+$('span',el).textContent+(on?1:-1)
    animate(el)
   })
+  if(on)pencilFeedback(b,a.react)
   if(!s.modal&&(s.page==='saved'&&a.react==='bookmarks'||s.page==='mine'&&a.react==='likes'))content()
  }else if(a.heart){
   const p=findPost(s.id)
   b.disabled=true
   const on=await toggleLove(p,thread(p).find(c=>c.id===a.heart))
   b.disabled=false
-  if(on!==undefined&&b.isConnected){b.setAttribute('aria-pressed',on);b.innerHTML=icon('Heart',16)+' '+likes(thread(p).find(c=>c.id===a.heart));animate(b)}
+  if(on!==undefined&&b.isConnected){b.setAttribute('aria-pressed',on);b.innerHTML=icon('Heart',16)+' '+likes(thread(p).find(c=>c.id===a.heart));animate(b);if(on)pencilFeedback(b,'likes')}
  }else if('follow' in a){
   const on=switchDb('following',/^\d+$/.test(a.follow)?+a.follow:a.follow)
   if(on!==undefined){b.setAttribute('aria-pressed',on);b.textContent=on?'已关注':'+ 关注'}
@@ -699,7 +843,9 @@ document.addEventListener('click',async e=>{
    const prevFocus=controlId(b)
    b.outerHTML=shopSave(menu[id])
    focusSource(prevFocus)
-   animate($('[data-save="'+id+'"]',s.modal?layer:root))
+   const savedControl=$('[data-save="'+id+'"]',s.modal?layer:root)
+   animate(savedControl)
+   if(state.saved.includes(id))pencilFeedback(savedControl,'bookmarks')
   }
  }else if('review' in a)launch('review',a.review)
  else if(a.star)$$('[data-star]').forEach(el=>{el.classList.toggle('lit',+el.dataset.star<=+a.star);el.setAttribute('aria-pressed',el===b)})
@@ -718,7 +864,7 @@ sync().then(ok=>{
 async function checkVersion(){
  try{
   const version=await fetch('release.json',{cache:'no-store'}).then(r=>r.json())
-  if(version.version>44)$('#upgrade').hidden=false
+  if(version.version>45)$('#upgrade').hidden=false
  }catch{}
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVersion()})
