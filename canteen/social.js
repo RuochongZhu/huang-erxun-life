@@ -38,22 +38,43 @@ function routeURL(){
  for(const k of ['tag','query','hall','authorId'])if(s[k])q.set(k,s[k])
  return q.size?'#'+q:here()
 }
+function controlId(el){
+ if(!el?.dataset)return ''
+ const a=el.dataset
+ if(a.post)return [el.className,a.post,!!el.closest('.reverse')].join(':')
+ const data=Object.entries(a)
+ if(!data.length)return ''
+ return [el.id,...data.flat()].join(':')
+}
+function focusSource(key){
+ if(!key)return
+ const found=$$('button',s.modal?layer:document).find(el=>controlId(el)===key&&el.offsetWidth&&!el.closest('[inert]'))
+ found?.focus({preventScroll:true})
+}
 function capture(){
+ s.source=controlId(document.activeElement)
  s.scroll=window.scrollY
  s.inside=layer.scrollTop||$(".reader",layer)?.scrollTop||0
  if(!s.modal)s.flipIds=$$('.flipped').map(el=>el.closest('article').dataset.note)
- s.expanded=!!$('.topics.expanded')
- s.strip=$('.topics')?.scrollLeft||0
  s.moreHits=!!$('.expandHits+div:not([hidden])')
  history.replaceState(s,'',routeURL())
 }
 function go(delta,replace=false){
+ if(delta.modal&&delta.modal===s.modal&&delta.id===s.id&&!replace)return
  if(!replace)capture()
- s={...s,modal:'',id:'',inside:0,...(delta.modal?{}:{flipIds:[],expanded:false,strip:0,moreHits:false}),scroll:delta.modal?s.scroll:0,...delta,depth:(s.depth||0)+(replace?0:1)}
+ s={...s,modal:'',id:'',inside:0,source:'',...(delta.modal?{}:{flipIds:[],moreHits:false}),scroll:delta.modal?s.scroll:0,...delta,depth:(s.depth||0)+(replace?0:1)}
  history[replace?'replaceState':'pushState'](s,'',routeURL())
  paint()
 }
-function back(){if(s.depth>0)history.back();else go({page:'discover'},true)}
+let returning=false
+function back(){
+ if(returning)return
+ if(s.depth>0){
+  returning=true
+  history.back()
+  setTimeout(()=>returning=false,450)
+ }else go({...defaults},true)
+}
 function page(key){go({...defaults,page:key,hall:s.hall,scroll:0})}
 function launch(modal,id='',extra={}){go({modal,id,...extra})}
 function init(){
@@ -66,7 +87,16 @@ function init(){
  }
  if((s.query||s.tag)&&s.tab==='推荐')s.tab='综合';history.scrollRestoration='manual';history.replaceState(s,'',routeURL());paint()
 }
-addEventListener('popstate',e=>{if(!e.state?.page){s={...defaults};init();return}s={...defaults,...e.state};paint()})
+addEventListener('popstate',e=>{
+ returning=false
+ if(!e.state?.page){s={...defaults};init();return}
+ const id=s.modal==='post'&&!e.state.modal?s.id:null
+ const from=id&&$('.visual',layer)?.getBoundingClientRect()
+ s={...defaults,...e.state}
+ paint()
+ focusSource(s.source)
+ if(from)glide($('[data-note="'+CSS.escape(id)+'"] .front'),from,true)
+})
 function matching(d,f=s){
  if(!d)return !f.hall&&!f.price&&!f.quick&&!f.spice
  return (!f.hall||f.hall===d.h)&&(!f.price||d.price<=f.price)&&(!f.quick||d.wait<=5)&&(!f.spice||d.tags.includes('不辣')===(f.spice==='不辣'))
@@ -98,29 +128,37 @@ function reaction(p,kind,svg,label,n){
 function actions(p){
  return `<div class="actions">${reaction(p,'likes','Heart','点赞',p.likes)}<button type="button" data-chat="${p.id}" aria-label="评论">${icon('MessageCircle')}<span>${thread(p).length}</span></button>${reaction(p,'bookmarks','Bookmark','收藏帖子',p.stars)}</div>`
 }
-function image(p){return `<img src="${h(p.img)}" class="dish d${p.dish}" alt="${h(p.food||linked(p)?.name||p.title)}" loading="lazy">`}
+function image(p,eager=true){
+ return `<img src="${h(p.img)}" class="dish d${p.dish}" alt="${h(p.food||linked(p)?.name||p.title)}" ${eager?'loading="eager" fetchpriority="high"':'loading="lazy"'}>`
+}
 const likes=totalLikes
 function flipInfo(p){
  const d=menu[p.dish],known=d&&(!p.food||norm(d.name)===norm(p.food)),[kcal,protein,carbs,fat]=known?nutrition(d):[],hot=thread(p).sort((a,b)=>likes(b)-likes(a))[0]
  const price=p.price??(known?d.price:null)
  return `<div class="priceLine"><b>${h(p.food||d?.name||p.title)}</b>${price==null?'':`<strong>¥${price}</strong>`}</div><small>${known?d.tags.split(' ').slice(0,3).join(' · '):h(p.tags.join(' · ')||'同学分享')}</small>
  <em>${icon('Flame',14)} 热评 ${hot?signed(hot)+' · '+likes(hot)+' 赞':''}</em><q>${hot?h(hot.body):'暂无评论，来抢沙发吧'}</q>
- <div class="facts">${known?`<small>每份估算 · 约 ${kcal} 千卡</small><small class="numbers"><span>蛋白质<span>${protein}g</span></span><span>碳水<span>${carbs}g</span></span><span>脂肪<span>${fat}g</span></span></small>`:'<small>暂无营养数据</small>'}</div>`
+ <div class="facts">${known?`<small>每份估算 ${kcal}千卡</small><small class="numbers"><span>蛋白质<span>${protein}g</span></span><span>碳水<span>${carbs}g</span></span><span>脂肪<span>${fat}g</span></span></small>`:'<small>暂无营养数据</small>'}</div>`
 }
 function fold(on=false){
- return `<svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6Q3 3 6 3H18Q21 3 21 6V13L13 21H6Q3 21 3 18Z" fill="#fffaf1"/><path d="M21 13H15Q13 13 13 15V21Z" fill="#f89d5c"/><path d="M15 8Q10 7 8 13M6 10L8 13L11 11"/></svg>${on?'翻回':'<span class="flipHint">翻卡</span>'}`
+ return `<span class="foldLabel">${on?'翻回':'翻卡'}</span><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+ <path d="M3 38L38 3V31Q37 39 28 39H4Z" fill="#fffdf8"/>
+ <path d="M1 38C10 36.6 7 22 8 16C9 4 21 9 30 7Q36 6 38 2Q32 14 19 26Q9 36 1 38" fill="#fff5d8" stroke="#b07847" stroke-width=".85"/>
+ <path d="M10 29Q13 25 13 19Q13 12 25 12" fill="none" stroke="#d6b77c" stroke-width="1.1" stroke-linecap="round"/>
+ <path d="M16 23Q18 17 24 17M20 15L25 17L23 21" fill="none" stroke="#704322" stroke-linecap="round" stroke-width="1.65"/></svg>`
 }
-function tile(p){
- return `<article class="tile" data-note="${p.id}"><div class="peerLine">${authorButton(p)}<small>${postLabel(p)?postLabel(p)+' · ':''}${ago(p.time)}</small></div><div class="frame"  style="--ratio:${p.ratio}"><button class="front" data-post="${p.id}" aria-label="打开帖子 ${h(p.title)}">${p.photos?.length>1?`<span class="slides miniSlides">${p.photos.map(src=>`<img class="dish" src="${h(src)}" alt="${h(p.title)}" loading="lazy">`).join('')}</span>`:image(p)}${p.clip||p.photos?.length>1?`<span class="playIcon">${icon(p.clip?'Play':'Images',16)}</span>`:''}</button>
+function tile(p,priority){
+ const badge=postLabel(p)
+ const pics=p.photos?.length>1?`<span class="slides miniSlides">${p.photos.map((src,i)=>`<img class="dish" src="${h(src)}" alt="${h(p.title)}" ${i===0&&priority?'loading="eager" fetchpriority="high"':'loading="lazy"'}>`).join('')}</span>`:image(p,priority)
+ return `<article class="tile" data-note="${p.id}"><div class="frame" style="--ratio:${p.ratio}"><button class="front" data-post="${p.id}" aria-label="打开帖子 ${h(p.title)}">${pics}${p.clip||p.photos?.length>1?`<span class="playIcon">${icon(p.clip?'Play':'Images',16)}</span>`:''}</button>
  <div class="reverse" inert><div>${flipInfo(p)}</div><button data-post="${p.id}">看帖子 ${icon('ArrowRight',14)}</button></div>
  <button data-flip aria-pressed="false" aria-label="翻卡查看热评与营养">${fold()}</button></div>
- <div class="caption"><button data-post="${p.id}"><h3>${h(p.title)}</h3><p class="excerpt">${h(p.body.replace(/[#＃][\p{L}\p{N}_-]+/gu,'').trim())}</p></button><div class="tileTags">${tags(p,2)}</div><div class="byline">${actions(p)}</div></div></article>`
+ <div class="caption"><button data-post="${p.id}"><h3>${h(p.title)}</h3></button><div class="byline"><div class="peerLine">${authorButton(p,22)}${badge?`<small>${badge}</small>`:''}</div>${actions(p)}</div></div></article>`
 }
 function masonry(list){
  const w=root.clientWidth,cols=w>=918?4:w>=660?3:2
  const buckets=Array.from({length:cols},()=>[]),heights=buckets.map(()=>0)
  for(const p of list){
-  let j=heights.indexOf(Math.min(...heights));buckets[j].push(tile(p));heights[j]+=p.ratio*(w/cols-16)+116+(p.title.length>Math.floor(w/cols/16)?22:0)
+  let j=heights.indexOf(Math.min(...heights));buckets[j].push(tile(p,buckets[j].length<2));heights[j]+=Math.max(p.ratio*(w/cols-16),w/cols<210?188:215)+96+(p.title.length>Math.floor(w/cols/16)?22:0)
  }
  return `<div class="masonry" style="--cols:${cols}">${buckets.map(col=>`<div>${col.join('')}</div>`).join('')}</div>`
 }
@@ -131,7 +169,7 @@ function shopSave(d){
  return `<button class="shopSave" data-save="${d.id}" aria-pressed="${on}" aria-label="${on?'取消':''}收藏窗口">${icon(on?'BookmarkCheck':'Bookmark',21)}</button>`
 }
 function shopCard(d,rank=0){
- return `<article class="shopRow"><button data-shop="${d.id}" class="shopLink">${rank?`<b class="index ${rank<=3?'top':''}">${rank}</b>`:''}<img src="${media(d.id)}" class="dish d${d.id}" alt=""><div><h3>${d.shop}</h3><div class="metas">${stars(d)}<span>${count(d)} 条${papers(d).length?'点评':'示例'}</span><span>¥${d.price}/人</span></div>${locationLabel(d)}<div class="signature">${d.name} · ${icon('Clock',14)} ${d.wait} 分钟</div></div><div class="rowTip">${icon('NotebookPen',18)}<p>${tips[d.id]}</p></div>${icon('ChevronRight',18)}</button>${shopSave(d)}</article>`
+ return `<article class="shopRow" data-window="${d.id}"><button data-shop="${d.id}" class="shopLink">${rank?`<b class="index ${rank<=3?'top':''}">${rank}</b>`:''}<img src="${media(d.id)}" class="dish d${d.id}" alt=""><div><h3>${d.shop}</h3><div class="metas">${stars(d)}<span>${count(d)} 条${papers(d).length?'点评':'示例'}</span><span>¥${d.price}/人</span></div>${locationLabel(d)}<div class="signature">${d.name} · ${icon('Clock',14)} ${d.wait} 分钟</div></div><div class="rowTip">${icon('NotebookPen',18)}<p>${tips[d.id]}</p></div>${icon('ChevronRight',18)}</button>${shopSave(d)}</article>`
 }
 function tabs(k,a){
  return `<div class="tabs">${a.map(t=>`<button data-tab="${k}" data-value="${t}" aria-pressed="${s[k]===t}">${t}</button>`).join('')}</div>`
@@ -141,17 +179,21 @@ function blank(label,button='回到发现',action='data-page="discover"'){
 }
 function filters(){
  const n=Number(!!s.price)+Number(!!s.spice)+Number(s.quick)
- return `<button class="filter ${n?'chosen':''}" data-modal="filter">${icon('SlidersHorizontal',17)}筛选${n?' · '+n:''}</button>`
+ return `<button class="filter ${n?'chosen':''}" data-modal="filter" aria-label="筛选">${icon('SlidersHorizontal',18)}<span>筛选</span>${n?' · '+n:''}</button>`
+}
+function topicPicker(){
+ const list=allPosts().filter(p=>!localPost(p)&&!p.hidden)
+ const keys=new Set([...remote.posts.filter(p=>!p.hidden).flatMap(p=>p.tags),...topics,...seeded.flatMap(p=>p.tags)])
+ const chips=[...keys].map(t=>`<button data-tag="${h(t)}" aria-pressed="${s.tag===t}"><span>#</span>${h(t)} <small>${list.filter(p=>p.tags.includes(t)).length}</small></button>`).join('')
+ return heading('同学在聊')+`<div class="topicList"><button data-tag="" aria-pressed="${!s.tag}">全部话题</button>${chips}</div>`
 }
 function discover(){
- const list=posts(),search=!!s.query,keys=Array.from(new Set([...remote.posts.filter(p=>!p.hidden).flatMap(p=>p.tags),...topics,...seeded.flatMap(p=>p.tags)]))
+ const list=posts(),search=!!s.query
  const hits=search&&!s.query.startsWith('#')?menu.filter(d=>matching(d)&&contains(keywords(d))).sort((a,b)=>+score(b)-score(a)):[]
- const chips=keys.map(t=>`<button data-tag="${h(t)}" aria-pressed="${s.tag===t}"><span>#</span> ${h(t)}</button>`).join('')
- const chipsRow=`<div class="topicWrap"><div class="topics"><button data-tag="" aria-pressed="${!s.tag}">全部</button>${chips}</div><button data-more aria-label="展开全部话题">${icon('ChevronDown',17)}</button></div>`
- const head=search||s.tag?`<div class="row qtitle"><button data-clear aria-label="退出搜索">${icon('ArrowLeft')}</button><h2>${h(s.tag?'#'+s.tag:s.query)}</h2>${search?'':`<small>${list.length} 篇帖子</small>`}${filters()}</div>`:''
- const shops=hits.length?`<div class="matchTitle">相关窗口 <small>${hits.length}</small></div><section class="matches">${hits.slice(0,2).map(d=>shopCard(d)).join('')+(hits.length>2?'<button class="expandHits" data-hits>查看其余 '+(hits.length-2)+' 个窗口</button><div hidden>'+hits.slice(2).map(d=>shopCard(d)).join('')+'</div>':'')}</section>`:''
- const bar=`<div class="row feedBar">${tabs('tab',search||s.tag?['综合','最新','最热','视频']:['推荐','最新','关注','视频'])}${head?'':filters()}</div>`
- return (!head?feedIntro():'')+head+shops+(search?`<div class="matchTitle">相关帖子 <small>${list.length}</small></div>`:'')+bar+(!search?chipsRow:'')+
+ const head=search||s.tag?`<div class="row qtitle"><button data-clear aria-label="退出搜索">${icon('ArrowLeft')}</button><h2>${s.tag?'#'+h(s.tag):hits.length?'相关窗口':'相关帖子'}</h2><small>${hits.length||list.length}</small></div>`:''
+ const shops=hits.length?`<section class="matches">${hits.slice(0,2).map(d=>shopCard(d)).join('')+(hits.length>2?'<button class="expandHits" data-hits>查看其余 '+(hits.length-2)+' 个窗口</button><div hidden>'+hits.slice(2).map(d=>shopCard(d)).join('')+'</div>':'')}</section>`:''
+ const bar=`<div class="row feedBar">${tabs('tab',search||s.tag?['综合','最新','最热','视频']:['推荐','最新','关注','视频'])}<div class="feedTools"><button data-modal="topics" aria-label="展开话题">${icon('Hash',18)}<span>话题</span></button>${filters()}</div></div>`
+ return head+shops+(hits.length?`<div class="matchTitle">相关帖子 <small>${list.length}</small></div>`:'')+bar+
  (list.length?masonry(list):blank(s.tab==='关注'&&!db.following.length?'还没关注同学':'没找到相关帖子','清空筛选','data-reset'))
 }
 function ranking(){
@@ -230,12 +272,16 @@ function filterForm(){
 }
 function compose(){
  draft={photos:[]}
- return heading('发布帖子')+`<form class="fields" id="publisher"><label>昵称<input name="name" required maxlength="16" value="${h(myName())}"></label><small>晒自己的餐照 · 1 至 4 张</small>
- <div id="pics"></div><label class="upload">${icon('ImagePlus')} 添加照片<input type="file" id="upload" multiple accept="image/*"></label>
- <label>关联窗口（选填）<select name="dish"><option value="">不关联窗口</option>${menu.map(d=>`<option value="${d.id}">${d.shop} · ${d.name} · ${d.place}</option>`).join('')}</select></label>
- <div class="pair"><label>菜名<input name="food" maxlength="32" placeholder="选填"></label><label>价格（元）<input name="price" type="number" inputmode="decimal" step="0.01" min="0.01" max="999" placeholder="选填"></label></div>
- <label>标题<input name="title" placeholder="推荐或吐槽" required maxlength="48"></label><label>正文<textarea name="body" placeholder="这一顿怎么样？可加 #话题" required maxlength="1200"></textarea></label>
- <label>话题<input name="tags" placeholder="#干饭日常 #自创话题" maxlength="120"></label><div class="postTags">${topics.slice(0,6).map(t=>`<button type="button" data-add="${t}">#${t}</button>`).join('')}</div><div class="publishDock"><p class="hint">所有人可见 · 仅此浏览器可删除<br>请避开人脸与个人信息</p><button class="primary">公开发布</button></div></form>`
+ return heading('发布帖子')+`<form class="fields" id="publisher">
+ <div class="photoInput"><div id="pics"></div><label class="upload">${icon('ImagePlus',26)}<span>添加餐照</span><small>1–4 张</small><input type="file" id="upload" multiple accept="image/*"></label></div>
+ <label><span class="sr">标题</span><input name="title" placeholder="给这顿饭起个标题" required maxlength="48"></label>
+ <label><span class="sr">正文</span><textarea name="body" placeholder="哪一口最难忘？" required maxlength="1200"></textarea></label>
+ <label><span class="sr">话题</span><input name="tags" placeholder="# 话题，空格分隔" maxlength="120"></label>
+ <div class="postTags">${topics.slice(0,3).map(t=>`<button type="button" data-add="${t}">#${t}</button>`).join('')}</div>
+ <label><span class="sr">关联窗口</span><select name="dish"><option value="">关联窗口（选填）</option>${menu.map(d=>`<option value="${d.id}">${d.shop} · ${d.name} · ${d.place}</option>`).join('')}</select></label>
+ <div class="pair"><label><span class="sr">菜名</span><input name="food" maxlength="32" placeholder="菜名（选填）"></label><label><span class="sr">价格</span><input name="price" type="number" inputmode="decimal" step="0.01" min="0.01" max="999" placeholder="价格 ¥（选填）"></label></div>
+ <label class="identity">${avatar(portrait({author:remote.me,who:16}),26)}<span>昵称</span><input name="name" required maxlength="16" value="${h(myName())}"></label>
+ <div class="publishDock"><p class="hint">所有人可见 · 仅此浏览器可删除<br>请避开人脸与个人信息</p><button class="primary">公开发布</button></div></form>`
 }
 function showPics(){
  $('#pics').innerHTML=draft.photos.map((src,i)=>`<button type="button" data-remove="${i}" aria-label="移除照片 ${i+1}"><img src="${src}" alt="">${icon('X',14)}</button>`).join('')
@@ -286,6 +332,7 @@ function overlay(){
   case 'shop':case 'draw':return d?shopView(d,s.modal==='draw'):heading('找不到该窗口')
   case 'review':return reviewForm(d)
   case 'compose':return compose()
+  case 'topics':return topicPicker()
   case 'filter':return filterForm()
   case 'hall':return heading('选择食堂')+`<div class="fields"><p class="hint">用于发现和口碑榜</p>${['全部食堂',...places].map((t,i)=>`<button data-hall="${i}" class="row" aria-pressed="${s.hall===i}">${t}${s.hall===i?icon('Check'):''}</button>`).join('')}</div>`
   case 'credits':
@@ -297,14 +344,15 @@ function overlay(){
 }
 function content(){
  root.innerHTML=statusLine()+(s.authorId?showProfile(s.authorId):s.page==='discover'?discover():s.page==='rank'?ranking():personal())
- if(s.expanded)$('[data-more]')?.click()
+
  if(s.moreHits)$('[data-hits]')?.click()
- if(s.strip&&$('.topics'))$('.topics').scrollLeft=s.strip
  for(const el of $$('.tile'))if(s.flipIds?.includes(el.dataset.note))$('[data-flip]',el).click()
 }
 function paint(){
+
  reply=null;suggest.hidden=true;window.onresize=null
  const home=s.page==='discover'
+ $('.workspace').dataset.page=s.page
  $('#nav').innerHTML=navigation.map(([k,i,t])=>`<button ${k==='new'?"data-compose aria-label='发布帖子'":`data-page="${k}"`} aria-current="${s.page===k?'page':'false'}">${icon(i,22)}${t}</button>`).join('')
  $('#loc').innerHTML=icon('MapPin',18)+(places[s.hall-1]||'全校')+icon('ChevronDown',15)
  $('#loc').hidden=!home&&s.page!=='rank'
@@ -313,7 +361,7 @@ function paint(){
  input.value=s.query
  if($('#toast')?.parentElement===layer)document.body.append($('#toast'))
  if(layer.open&&!s.modal)layer.close()
- content()
+ if(!s.modal||!root.childElementCount||layer.open)content()
  if(s.modal){
   layer.className=s.modal;layer.innerHTML=overlay()
   layer.setAttribute('aria-label',$('h2',layer)?.textContent||'详情')
@@ -428,6 +476,17 @@ document.addEventListener('submit',e=>{
  }
 })
 document.addEventListener('change',e=>{if(e.target.id==='upload'){upload([...e.target.files]);e.target.value=''}})
+// Move only the selected photograph; the scroll position and hit targets stay stable.
+function glide(el,origin,returning=false){
+ if(!el||!origin||motion.matches||el.closest('.flipped')||origin.bottom<0||origin.top>innerHeight)return
+ const target=el.getBoundingClientRect()
+ if(!target.width||!target.height||!origin.width||!origin.height)return
+ const x=origin.left+origin.width/2-target.left-target.width/2
+ const y=origin.top+origin.height/2-target.top-target.height/2
+ const scale=returning?Math.min(1.08,origin.width/target.width):origin.width/target.width
+ const drift=returning?Math.min(.15,18/Math.max(Math.abs(x),Math.abs(y))):1
+ el.animate([{transform:`translate(${x*drift}px,${y*drift}px) scale(${scale})`,borderRadius:'16px',opacity:returning?.42:1},{transform:'none',borderRadius:returning?'13px':'0',opacity:1}],{duration:returning?225:295,easing:'cubic-bezier(.18,.8,.25,1)'})
+}
 function animate(el){
  if(!motion.matches)el.animate([{transform:'scale(1)'},{transform:'scale(1.15)'},{transform:'scale(1)'}],{duration:260,easing:'ease-out'})
 }
@@ -464,7 +523,18 @@ document.addEventListener('click',async e=>{
   if(!confirm('举报此内容涉及不当信息？'))return
   if(await write('report',{post:a.parent,comment:a.report===a.parent?undefined:a.report})){b.disabled=true;b.textContent='已举报'}
  }
- else if(a.page)page(a.page)
+ else if(a.page){
+  const reload=a.page==='discover'&&s.page==='discover'&&!s.tag&&!s.query&&!s.authorId&&!s.modal
+  if(!reload)page(a.page)
+  else{
+   if(syncing)return
+   const old=window.scrollY
+   if(old>0)window.scrollTo(0,0)
+   toast('正在刷新…')
+   await refresh()
+   if(!s.modal&&s.page==='discover')toast(connection==='ready'?'已刷新':'社区未连接')
+  }
+ }
  else if('back' in a)back()
  else if('compose' in a)launch('compose')
  else if('draw' in a)draw()
@@ -476,26 +546,55 @@ document.addEventListener('click',async e=>{
  else if('hall' in a)go({hall:+a.hall},true)
  else if('tag' in a){
   const tag=a.tag===s.tag?'':a.tag
-  go({...defaults,tag,hall:s.hall,tab:tag?'综合':'推荐'})
+  go({...defaults,tag,hall:s.hall,tab:tag?'综合':'推荐'},s.modal==='topics')
  }
- else if('more' in a){const on=$('.topics').classList.toggle('expanded');b.setAttribute('aria-expanded',on)}
+
  else if('hits' in a){const el=b.nextElementSibling;el.hidden=!el.hidden;b.textContent=el.hidden?'展开其余窗口':'收起其余窗口'}
  else if(a.modal)launch(a.modal)
  else if(a.sort){
+  const before=new Map($$('.shopRow').map(row=>[row.dataset.window,row.getBoundingClientRect().top]))
   const flip=s.sort===a.sort
   go({sort:a.sort,asc:flip?!s.asc:['price','wait'].includes(a.sort)})
+  $('[data-sort][aria-pressed=true]').focus({preventScroll:true})
+  if(!motion.matches)for(const row of $$('.shopRow')){
+   let to=row.getBoundingClientRect().top,from=before.get(row.dataset.window)
+   if(from===undefined||from===to||Math.min(from,to)>innerHeight)continue
+   const distance=from-to
+   if(Math.abs(distance)>innerHeight*.8)from=to+Math.sign(distance)*70
+   row.animate([{transform:'translateY('+(from-to)+'px)',opacity:.32},{transform:'translateY(0)',opacity:1}],{duration:310,easing:'cubic-bezier(.17,.79,.21,1)'})
+  }
   const arrow=$('[data-sort][aria-pressed=true] svg')
   if(flip&&!motion.matches)arrow.animate([{transform:s.asc?'rotate(0deg)':'rotate(180deg)'},{transform:s.asc?'rotate(180deg)':'rotate(0deg)'}],{duration:230,easing:'ease-out'})
  }
- else if(a.tab)go({[a.tab]:a.value})
+ else if(a.tab){
+  if(s[a.tab]===a.value)return
+  go({[a.tab]:a.value})
+  const next=$('.tabs [aria-pressed=true]')
+  next?.focus({preventScroll:true})
+  if(!motion.matches){
+   next?.closest('.tabs').classList.add('inking')
+   $$('.masonry>div').forEach((col,i)=>col.animate([{opacity:.7,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:190,delay:i*23,easing:'ease-out'}))
+  }
+ }
  else if('flip' in a){
   const frame=b.closest('.frame'),on=frame.classList.toggle('flipped')
+  if(e.isTrusted&&!motion.matches){
+   frame.classList.add('turning')
+   clearTimeout(frame.lightTimer)
+   frame.lightTimer=setTimeout(()=>frame.classList.remove('turning'),470)
+  }
   $('.front',frame).inert=on;$('.reverse',frame).inert=!on
   b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'翻回照片':'翻卡查看热评与营养')
   b.innerHTML=fold(on)
  }else if(a.post||a.chat){
+  const origin=!s.modal&&a.post?b.closest('.tile')?.querySelector('.front')?.getBoundingClientRect():null
+  const source=b.closest('.tile')?.querySelector('.miniSlides')
+  const slide=source?Math.round(source.scrollLeft/Math.max(1,source.clientWidth)):0
   if(!a.chat||s.modal!=='post'||s.id!==a.chat)launch('post',a.post||a.chat)
-  if(a.chat){$('#discussion').scrollIntoView({block:'start'});$('#commentText').focus({preventScroll:true})}
+  const dest=$('.visual .slides',layer)
+  if(slide&&dest)dest.scrollLeft=slide*dest.clientWidth
+  if(origin&&!b.closest('.reverse'))glide($('.visual',layer),origin)
+  if(a.chat&&$('#discussion')){$('#discussion').scrollIntoView({block:'start'});$('#commentText').focus({preventScroll:true})}
  }else if(a.slide){
   const el=$('.visual .slides',layer);el.scrollBy({left:el.clientWidth*(+a.slide),behavior:motion.matches?'auto':'smooth'})
  }else if(a.react){
@@ -525,7 +624,12 @@ document.addEventListener('click',async e=>{
   toggle(state.saved,id)
   if(!persist()){state.saved=prev;return toast('浏览器存储不足，请重试')}
   if(s.page==='saved'&&!s.modal)content()
-  else{b.outerHTML=shopSave(menu[id]);animate($('[data-save="'+id+'"]',s.modal?layer:root))}
+  else{
+   const prevFocus=controlId(b)
+   b.outerHTML=shopSave(menu[id])
+   focusSource(prevFocus)
+   animate($('[data-save="'+id+'"]',s.modal?layer:root))
+  }
  }else if('review' in a)launch('review',a.review)
  else if(a.star)$$('[data-star]').forEach(el=>{el.classList.toggle('lit',+el.dataset.star<=+a.star);el.setAttribute('aria-pressed',el===b)})
  else if(a.add){const el=$('[name=tags]');el.value=uniqueTags(el.value+' '+a.add).map(t=>'#'+t).join(' ')}
@@ -535,11 +639,15 @@ let lastWidth=innerWidth
 addEventListener('resize',()=>{if(lastWidth!==innerWidth){lastWidth=innerWidth;content()}})
 motion.addEventListener('change',()=>{if(motion.matches)$$('video').forEach(v=>v.pause())})
 init()
-sync().then(()=>{if(!s.modal)content();else if(s.modal==='post'&&!$('#commentText')?.value&&!reply||s.modal==='shop'){capture();paint()}})
+sync().then(ok=>{
+ if(!s.modal){
+  if(!ok||s.page!=='discover'||s.authorId||remote.posts.length||remote.reviews.length||remote.comments.length||Object.keys(remote.likes).length)content()
+ }else if(s.modal==='post'&&!$('#commentText')?.value&&!reply||s.modal==='shop'){capture();paint()}
+})
 async function checkVersion(){
  try{
   const version=await fetch('release.json',{cache:'no-store'}).then(r=>r.json())
-  if(version.version>41)$('#upgrade').hidden=false
+  if(version.version>42)$('#upgrade').hidden=false
  }catch{}
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVersion()})

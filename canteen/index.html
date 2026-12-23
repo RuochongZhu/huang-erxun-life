@@ -3,18 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#fff9ef">
+<meta name="theme-color" content="#fffefb">
 <meta name="description" content="饭搭子校园食堂社区，逛同学的晒饭帖，搜食堂窗口、查菜单和口碑。">
 <title>饭搭子 · 校园食堂点评</title>
 <link rel="icon" href="img/icon.webp">
+<link rel="preload" as="image" href="dining/0.webp" fetchpriority="high">
+<link rel="preload" as="image" href="dining/9.webp" fetchpriority="high">
+<link rel="preload" as="image" href="dining/1.webp" fetchpriority="high" media="(min-width:660px)">
+<link rel="preload" as="image" href="dining/dumpling.webp" fetchpriority="high" media="(min-width:980px)">
 <link rel="preload" href="fonts/core.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts/pencil.css?v=41">
-<link rel="stylesheet" href="social.css?v=41">
-<script defer src="icons.js?v=41"></script>
-<script defer src="menu.js?v=41"></script>
-<script defer src="community.js?v=41"></script>
-<script defer src="campus.js?v=41"></script>
-<script defer src="social.js?v=41"></script>
+<link rel="stylesheet" href="fonts/pencil.css?v=42">
+<link rel="stylesheet" href="social.css?v=42">
+<script defer src="icons.js?v=42"></script>
+<script defer src="menu.js?v=42"></script>
+<script defer src="community.js?v=42"></script>
+<script defer src="campus.js?v=42"></script>
+<script defer src="social.js?v=42"></script>
 </head>
 <body>
 <div class="layout">
@@ -25,22 +29,22 @@
 <path d="M17 31V33M35 31V33M23 34Q26 39 29 34" stroke-width="3"/>
 <path d="M7 27Q9 34 11 34" stroke="white"/></svg><span>饭搭子</span></button>
 <nav id="nav" aria-label="主导航"></nav>
-<button id="lucky" data-draw><i class="mascot"></i><b>今天吃什么？</b><span>抽一道 <i data-icon="Dices"></i></span></button>
-<div class="bottom"><button id="sources" data-modal="credits">影像来源</button> · <a href="motion.html">动效手账</a><p>窗口为示例 · 关注收藏仅本机</p></div>
+<button id="lucky" data-draw><i class="mascot"></i><b>今天吃什么？</b><span><i data-icon="Dices"></i> 抽一道</span></button>
+<div class="bottom"><button id="sources" data-modal="credits">影像来源</button><p>窗口为示例 · 关注收藏仅本机</p></div>
 </aside>
 <div class="workspace">
 <header>
-<button class="loc" id="loc"></button>
+<button class="loc" id="loc" title="选择食堂"></button>
 <div class="searchArea">
 <form id="form" role="search">
-<input type="search" id="search" autocomplete="off" placeholder="搜窗口 / 菜 / #话题" aria-label="搜索窗口、菜品、帖子或话题"><button aria-label="搜索"><i data-icon="Search"></i></button></form>
+<input type="search" id="search" autocomplete="off" placeholder="搜窗口、帖子、#话题" aria-label="搜索窗口、菜品、帖子或话题"><button aria-label="搜索"><i data-icon="Search"></i></button></form>
 <div id="suggest" hidden></div>
 </div>
 <span class="sectionTitle" hidden></span>
-<button class="primary publish" aria-label="发布帖子" data-compose><i data-icon="Plus"></i>发布</button>
+<button class="primary publish" aria-label="发布帖子" data-compose><i data-icon="Plus"></i>发帖</button>
 <button class="mobileLucky" data-draw aria-label="今天吃什么，随机选菜"><i class="mascot"></i></button>
 </header>
-<main id="main"></main><footer><button data-modal="credits">影像来源</button> · <a href="motion.html">动效手账</a> · 窗口为示例 · 关注收藏仅本机</footer>
+<main id="main"></main><footer><button data-modal="credits">影像来源</button> · 窗口为示例 · 关注收藏仅本机</footer>
 </div></div>
 <dialog id="layer" aria-label="详情"></dialog>
 <button type="button" id="upgrade" hidden>有新版，刷新</button>

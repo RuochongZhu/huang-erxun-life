@@ -101,9 +101,6 @@ async function sharePost(id){
 function statusLine(){
  return connection==='offline'?`<div class="offline">社区未连接，当前仅显示缓存与示例 <button data-sync>重试</button></div>`:''
 }
-function feedIntro(){
- return `<div class="createRow"><button data-compose aria-label="晒饭，发布图文帖">${avatar(portrait({author:remote.me,who:16}),32)}<span>今天吃了什么？</span><b>${icon('ImagePlus',19)} 晒饭</b></button><button data-sync aria-label="刷新同学分享" title="刷新同学分享">${icon('RotateCcw',17)}</button></div>`
-}
 async function refresh(){
  await sync()
  if(!s.modal)content()
